@@ -62,20 +62,20 @@ def test_installer_config():
     assert app["formal_name"] == "RamanSuite"
     for ext in (".ico", ".icns", "-256.png", "-512.png"):
         assert (ROOT / (app["icon"] + ext)).is_file(), ext
-    # the icon is the one the MATLAB app uses (resources/RamanSuite_*.png), unchanged
+    # one icon everywhere: the installer's, in every size, is the program's own
+    # (src/ramansuite_app/resources/RamanSuite_*.png, the MATLAB app's icon unchanged);
+    # only files inside this repository are compared, so the test runs on GitHub too
     from PIL import Image
+    res = ROOT / "src/ramansuite_app/resources"
     ico = Image.open(ROOT / "packaging/icons/ramansuite.ico")
     for n in (16, 32, 256):
         ico.size = (n, n)
-        want = Image.open(ROOT.parent / f"resources/RamanSuite_{n}.png").convert("RGBA")
+        want = Image.open(res / f"RamanSuite_{n}.png").convert("RGBA")
         assert list(ico.convert("RGBA").getdata()) == list(want.getdata()), n
     for n in (16, 256, 512):
-        assert (ROOT / f"packaging/icons/ramansuite-{n}.png").read_bytes() == \
-            (ROOT.parent / f"resources/RamanSuite_{n}.png").read_bytes()
-    for n in (16, 48, 256):
-        assert (ROOT / f"src/ramansuite_app/resources/RamanSuite_{n}.png").read_bytes() == \
-            (ROOT.parent / f"resources/RamanSuite_{n}.png").read_bytes()
-    assert (ROOT.parent / ".github/workflows/ramansuite2.yml").is_file()
+        assert (ROOT / f"packaging/icons/ramansuite-{n}.png").read_bytes() ==             (res / f"RamanSuite_{n}.png").read_bytes()
+    for wf in ("ci.yml", "release.yml"):
+        assert (ROOT / ".github/workflows" / wf).is_file(), wf
 
 
 def test_self_test(tmp_path, monkeypatch):

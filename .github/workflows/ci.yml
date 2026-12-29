@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 20
     env:
       QT_QPA_PLATFORM: offscreen
+      QTWEBENGINE_DISABLE_SANDBOX: "1"       # Chromium's sandbox cannot start on GitHub's Ubuntu: it crashed the tests
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6

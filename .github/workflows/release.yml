@@ -1,8 +1,8 @@
 # The installers, built only for a version tag (v0.1.0, say) and attached to one
 # GitHub release:
 #   Windows  RamanSuite-<v>.msi        (tools/build_msi.ps1, the same build as locally)
-#   macOS    RamanSuite-<v>.dmg        (ad-hoc signed: right-click > Open the first time)
-#   Linux    RamanSuite-<v>-x86_64.AppImage
+#   macOS    RamanSuite-<v>.dmg        (macOS 14 or later; ad-hoc signed: right-click > Open)
+#   Linux    ramansuite-app_<v>_amd64.deb  (Debian and Ubuntu; built on Ubuntu 24.04)
 # Run by hand (Actions > Release) to try the builds without releasing. The tests are
 # not run again here: they ran on main. Each build runs the program's self-test.
 # The release goes out when the Windows installer is good; macOS and Linux join it
@@ -70,13 +70,17 @@ jobs:
             files: dist/*.dmg
             selftest: build/ramansuite-app/macos/app/RamanSuite.app/Contents/MacOS/RamanSuite --self-test "$PWD/selftest.txt"
           - os: ubuntu-latest
-            target: linux appimage
-            pack: uv run briefcase package linux appimage --no-input
-            files: dist/*.AppImage
+            # a system package, built natively: AppImage cannot use binary wheels and
+            # does not work well with Qt (Briefcase's own warning)
+            target: linux system
+            pack: uv run briefcase package linux system --no-input
+            files: dist/*.deb
+            prepare: >-
+              sudo apt-get update -qq && sudo apt-get install -y -qq python3-dev build-essential
+              libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libnss3 libxcomposite1 libxdamage1
+              libxrandr2 libxtst6 libasound2t64
             selftest: >-
-              sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libxkbcommon-x11-0
-              libxcb-cursor0 libnss3 libfuse2t64 && chmod +x dist/*.AppImage &&
-              dist/*.AppImage --appimage-extract-and-run --self-test "$PWD/selftest.txt"
+              "$(find build -path '*/usr/bin/*' -name 'ramansuite*' -type f | head -1)" --self-test "$PWD/selftest.txt"
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:
@@ -86,6 +90,9 @@ jobs:
           python-version: "3.12"
           enable-cache: true
       - run: uv sync --frozen
+      - name: What the build needs from the system
+        if: matrix.prepare
+        run: ${{ matrix.prepare }}
       - name: Stamp the version from the tag
         if: github.ref_type == 'tag'
         run: uv run python tools/stamp_release.py --version "${{ github.ref_name }}" --repository "${{ github.repository }}"
@@ -95,6 +102,7 @@ jobs:
       - name: Self-test the built program
         env:
           QT_QPA_PLATFORM: offscreen
+          QTWEBENGINE_DISABLE_SANDBOX: "1"     # the web engine's sandbox cannot start on these machines
         run: ${{ matrix.selftest }}
       - if: always()
         run: cat selftest.txt || true

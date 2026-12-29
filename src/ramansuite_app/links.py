@@ -49,7 +49,7 @@ def issue_url(title: str = "", body: str = "") -> str:
 def latest_release(timeout: float = 10.0) -> tuple[str, str, str]:
     """The newest release (Links.latest): its tag ("v1.3.1"), its page, and
     the download address of its installer for this system (.msi on Windows,
-    .dmg on macOS, .AppImage on Linux; "" if none). Raises if
+    .dmg on macOS, .deb on Linux; "" if none). Raises if
     GitHub cannot be reached; ("", "", "") with no repository."""
     r = repository()
     if not r.startswith("https://github.com/"):
@@ -81,4 +81,4 @@ def newer(tag: str, than: str) -> bool:
 
 def installer_suffix() -> str:
     """The kind of installer this system takes from a release."""
-    return {"win32": ".msi", "darwin": ".dmg"}.get(sys.platform, ".appimage")
+    return {"win32": ".msi", "darwin": ".dmg"}.get(sys.platform, ".deb")

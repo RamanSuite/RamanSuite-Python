@@ -47,9 +47,9 @@ def uninstall(window) -> bool:
     from ramansuite.util.perf import settings_folder
     code = product_code()
     if sys.platform != "win32":
-        # a .dmg's app or an AppImage is removed by deleting it; the settings stay or go by hand
+        # a .dmg's app is moved to the Bin, a .deb removed with apt; the settings stay or go by hand
         where = ("Move RamanSuite from Applications to the Bin" if sys.platform == "darwin"
-                 else "Delete the RamanSuite AppImage file")
+                 else "Run  sudo apt remove ramansuite-app ")
         QMessageBox.information(window, "Uninstall RamanSuite",
                                 f"{where} to uninstall it. Your projects are your own folders and are "
                                 f"kept. RamanSuite's settings are in\n{settings_folder()}\ndelete that "

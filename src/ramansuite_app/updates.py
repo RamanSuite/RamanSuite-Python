@@ -105,7 +105,7 @@ def download(app, asset: str) -> None:
     import sys
     how = {"win32": "double-click it to install the new version",
            "darwin": "open it and drag RamanSuite into Applications"}.get(
-        sys.platform, "make it executable (chmod +x) and run it in place of the old one")
+        sys.platform, "install it: double-click it, or run  sudo apt install ./ followed by its name")
     QMessageBox.information(app, "Downloaded", f"Saved to {f}.\n\nClose RamanSuite, then {how}.")
     from PySide6.QtCore import QUrl
     from PySide6.QtGui import QDesktopServices

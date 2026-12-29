@@ -2,6 +2,8 @@
 name = "ramansuite"
 version = "0.1.0"
 description = "Raman spectroscopy analysis: correction, peak fitting, physics and figures"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26",
@@ -50,7 +52,8 @@ project_name = "RamanSuite"
 bundle = "org.ramansuite"
 version = "0.1.0"
 url = "https://github.com/RamanSuite/RamanSuite-Python"
-license.file = "LICENSE"
+license = "MIT"                 # PEP 639: said outright, not guessed from the file
+license-files = ["LICENSE"]
 author = "RamanSuite"
 
 [tool.briefcase.app.ramansuite-app]
@@ -180,6 +183,8 @@ system_installer = "ask"
 [tool.briefcase.app.ramansuite-app.macOS]
 requires = []
 universal_build = false
+# Qt for Python 6.12 and SciPy publish macOS builds for 14 (Sonoma) and later only
+min_os_version = "14.0"
 
 [tool.briefcase.app.ramansuite-app.linux]
 requires = []
