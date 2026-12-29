@@ -72,11 +72,14 @@ jobs:
           - os: ubuntu-24.04
             # a system package, built natively: AppImage cannot use binary wheels and
             # does not work well with Qt (Briefcase's own warning). Briefcase builds
-            # with the system's own Python, which must be 3.12: Ubuntu 24.04 LTS
+            # with the system's own Python, which must be 3.12: Ubuntu 24.04 LTS.
+            # A .deb carries the changelog, which Briefcase looks for only beside
+            # pyproject.toml: ours (docs/CHANGELOG.md) is copied there for the build.
             target: linux system
             pack: uv run briefcase package linux system --no-input
             files: dist/*.deb
             prepare: >-
+              cp docs/CHANGELOG.md CHANGELOG.md &&
               sudo apt-get update -qq && sudo apt-get install -y -qq python3-dev build-essential
               libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libnss3 libxcomposite1 libxdamage1
               libxrandr2 libxtst6 libasound2t64
