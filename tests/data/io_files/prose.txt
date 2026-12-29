@@ -1,0 +1,2 @@
+This file is a note about the measurement.
+Nothing numeric here at all.

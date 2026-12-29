@@ -1,0 +1,70 @@
+/* RamanSuite report: what every style shares, the sheet of paper, figures,
+   tables, equations and printing. The look of each style (fonts, colours,
+   headings) is in article.css, magazine.css and thesis.css. */
+
+html { background: #e6e8ec; }
+body { margin: 0; padding: 24px 0 48px; color: #111; }
+
+.sheet {
+  width: 210mm; min-height: 297mm; box-sizing: border-box;
+  margin: 0 auto; padding: 18mm 17mm 20mm; background: #fff;
+  box-shadow: 0 2px 14px rgba(0,0,0,.18);
+}
+.letter .sheet { width: 216mm; min-height: 279mm; }
+
+/* ---- the front matter, always across the full width ---- */
+.front { margin-bottom: 6mm; }
+.front h1.title { margin: 0 0 3mm; line-height: 1.15; }
+.front .authors { font-size: 11pt; margin: 0 0 1mm; }
+.front .affil { font-size: 9pt; color: #444; margin: 0 0 1mm; }
+.front .date { font-size: 9pt; color: #666; margin: 0 0 4mm; }
+.front .abstract { font-size: 9.5pt; line-height: 1.45; text-align: justify; }
+.front .abstract .label { font-weight: bold; }
+.front .keywords { font-size: 9pt; margin-top: 2mm; color: #333; }
+
+/* ---- the body, in one or two columns ---- */
+.body { text-align: justify; hyphens: auto; }
+.two .body { column-count: 2; column-gap: 7mm; }
+.body p { margin: 0 0 2.2mm; text-indent: 0; }
+.body p + p { text-indent: 1.2em; }
+.body h2, .body h3 { break-after: avoid; }
+.span { column-span: all; }
+
+figure { margin: 3mm 0 4mm; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; }
+figcaption { font-size: 8.5pt; line-height: 1.35; text-align: justify; margin-top: 1.5mm; }
+figcaption .lab, .tcap .lab { font-weight: bold; }
+
+.tablewrap { margin: 3mm 0 4mm; break-inside: avoid; }
+.tcap { font-size: 8.5pt; line-height: 1.35; margin-bottom: 1.5mm; text-align: justify; }
+table.data { border-collapse: collapse; margin: 0 auto; font-size: 8.5pt; }
+table.data th, table.data td { padding: 0.8mm 2.2mm; text-align: center; }
+table.data thead th { border-top: 1.2px solid #000; border-bottom: 0.7px solid #000; }
+table.data tbody tr:last-child td { border-bottom: 1.2px solid #000; }
+
+.eq { display: flex; align-items: center; margin: 2mm 0 3mm; break-inside: avoid; }
+.eq .math { flex: 1; text-align: center; }
+.eq .no { width: 9mm; text-align: right; font-size: 10pt; }
+
+ol.refs { font-size: 8.5pt; padding-left: 6mm; line-height: 1.35; }
+ol.refs li { margin-bottom: 1mm; }
+
+.todo { color: #9a5b00; background: #fff4dc; font-style: italic; }
+.pagebreak { break-before: page; height: 0; }
+.pagebreak-mark { column-span: all; border-top: 1px dashed #b8bcc6; margin: 4mm 0;
+  font: 8pt sans-serif; color: #8a8f99; text-align: center; }
+
+/* ---- the block being edited, on screen only ---- */
+[data-block] { cursor: default; }
+.sel { outline: 2px solid rgba(37,110,220,.55); outline-offset: 2px; border-radius: 2px; }
+
+@page { size: A4; margin: 17mm 16mm 18mm; }
+@page :first { margin-top: 15mm; }
+@media print {
+  html, body { background: #fff; padding: 0; }
+  .sheet { width: auto; min-height: 0; padding: 0; margin: 0; box-shadow: none; }
+  .pagebreak-mark { display: none; }
+  .sel { outline: none; }
+}
+table.data { max-width: 100%; }
+.katex { white-space: nowrap; }

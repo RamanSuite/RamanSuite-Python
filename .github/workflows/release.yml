@@ -1,0 +1,74 @@
+# The Windows installer, built only for a version tag (v1.0.1, say) and
+# attached to a GitHub release; run by hand (Actions > Release) to try a build
+# without releasing. The tests are not run again here: they ran on main.
+# The build is the same script used locally (tools/build_msi.ps1); Briefcase's
+# downloads (Python support package, WiX) and the Python packages are cached.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - name: Briefcase's downloads, kept between runs
+        uses: actions/cache@v4
+        with:
+          path: ~\AppData\Local\BeeWare
+          key: briefcase-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+          restore-keys: briefcase-${{ runner.os }}-
+      - run: uv sync --frozen
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_type == 'tag' && github.ref_name || '' }}"
+          if ($v) {
+            ./tools/build_msi.ps1 -Version $v -Repository "${{ github.repository }}"
+          } else {
+            ./tools/build_msi.ps1
+          }
+      - name: Self-test the built program (every stage, a fit, a figure, the report)
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          $p = Start-Process build/ramansuite-app/windows/app/src/RamanSuite.exe `
+            -ArgumentList '--self-test', "$PWD/selftest.txt" -Wait -PassThru
+          Get-Content selftest.txt
+          exit $p.ExitCode
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: dist/*.msi
+          retention-days: 14
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: windows
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: installer
+          path: out
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: RamanSuite ${{ github.ref_name }}
+          files: out/*.msi
+          generate_release_notes: true

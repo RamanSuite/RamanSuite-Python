@@ -1,0 +1,49 @@
+<h1>Physics models</h1>
+<p>The trend models of stage 5, for how a fitted quantity changes with temperature (or any
+variable). In all of them n(&omega;) = 1/(e<sup>&#8463;&omega;/k<sub>B</sub>T</sup> &minus; 1), with
+&#8463;&omega;/k<sub>B</sub> = 1.4388 K per cm<sup>&minus;1</sup>.</p>
+
+<h2>Anharmonic phonon decay</h2>
+<h3>Klemens: three-phonon</h3>
+<div class="formula">&omega;(T) = &omega;<sub>0</sub> &minus; C [1 + 2n(&omega;<sub>0</sub>/2)]
+&nbsp;&nbsp;&nbsp; &Gamma;(T) = &Gamma;<sub>0</sub> + A [1 + 2n(&omega;<sub>0</sub>/2)]</div>
+<p>An optical phonon &omega;<sub>0</sub> decays into two acoustic phonons of &omega;<sub>0</sub>/2 and
+opposite momenta. The frequency falls and the width grows with their occupation. Models:
+<i>klemensShift</i> (&omega;<sub>0</sub>, C), <i>klemensWidth</i> (&Gamma;<sub>0</sub>, A; &omega;<sub>0</sub>
+fixed: take it from the shift fit).</p>
+<h3>Balkanski: three- and four-phonon</h3>
+<div class="formula">&omega;(T) = &omega;<sub>0</sub> &minus; C [1 + 2n(&omega;<sub>0</sub>/2)] &minus;
+D [1 + 3n(&omega;<sub>0</sub>/3) + 3n&sup2;(&omega;<sub>0</sub>/3)]</div>
+<p>Adds decay into three phonons. Worth its extra parameter only at high temperature or for
+strongly anharmonic modes: with <i>both, compared</i> the AIC decides. Models: <i>balkanskiShift</i>,
+<i>balkanskiWidth</i>.</p>
+<div class="note">A phonon that departs from these curves below an ordering temperature,
+hardening or softening beyond the anharmonic line, is the signature of spin-phonon
+coupling, a structural transition or electron-phonon effects. Fit the anharmonic model above
+the transition and <i>extrapolate</i> it below: the difference is the effect.</div>
+
+<h2>Order parameters</h2>
+<table>
+<tr><th>Model</th><th>Form</th><th>For</th></tr>
+<tr><td>landauOP</td><td>I(T) = A (T<sub>c</sub> &minus; T)<sup>2&beta;</sup> + C below T<sub>c</sub>, C above</td>
+<td>An intensity proportional to the order parameter squared (e.g. a zone-folded mode)</td></tr>
+<tr><td>powerLawOP</td><td>M(T) = M<sub>0</sub>(1 &minus; T/T<sub>c</sub>)<sup>&beta;</sup> + C</td>
+<td>A quantity proportional to the order parameter itself</td></tr>
+</table>
+
+<h2>General trends</h2>
+<table>
+<tr><th>Model</th><th>Form</th></tr>
+<tr><td>powerLawT</td><td>y = A x<sup>n</sup> + c<sub>0</sub>, for a spectral weight or a width</td></tr>
+<tr><td>expDecayT</td><td>exponential decay in temperature</td></tr>
+<tr><td>linearT</td><td>a straight line</td></tr>
+<tr><td>constantT</td><td>a constant: the test of whether a trend is a trend at all</td></tr>
+</table>
+
+<h2>Your own model</h2>
+<p><span class="ui">New model&hellip;</span> in Spectral weight or Your analysis: write the formula in
+x and the parameters (e.g. <code>A*exp(-Ea./(8.617e-5*x)) + c0</code>), give each parameter a start
+and bounds, preview, and add it to the library: it is then offered everywhere a model is chosen,
+in every project.</p>
+<p class="see">See also: <a data-page="physics">5 Physics</a> &middot;
+<a data-page="bibliography">References</a></p>

@@ -1,0 +1,52 @@
+<h1>Using RamanSuite from Python</h1>
+<p>Everything the window does is built on a Python library, <code>ramansuite</code>, which you can
+use in your own scripts: for a hundred samples processed the same way, or for an analysis the
+window does not offer. It needs RamanSuite run from its source (see <a data-page="start">Installing
+and starting</a>); the installed program has no Python command line, so use <i>Your own script</i>
+in 6 Figures and <i>Your analysis</i> in 5 Physics there.</p>
+
+<h2>The library</h2>
+<pre class="tree">import ramansuite.io as rio
+from ramansuite.correct import bose_correct
+from ramansuite.clean import delete_points
+from ramansuite.fit import Model, fit_spectrum, fit_set
+from ramansuite.model import from_expression
+
+S, report = rio.scan_folder("data/TFO", pattern="*.txt")   # a SpectrumSet, and what was read
+S = S.sort_by("Temperature")
+S = bose_correct(S)                                        # chi''(omega)
+S = delete_points(S, [518, 522], how="bridge")
+
+M = Model().add("linear").add("lorentzian", label="Ag1")   # a model
+R = fit_spectrum(S.get(0), M, range=(150, 500))            # one fit
+R.param_table()                                            # values, errors, confidence intervals
+F = fit_set(S, M, range=(150, 500))                        # the whole series
+F.write("results")                                         # its tables, as CSV
+
+c = from_expression("background", "myTail", "A*exp(-x/tau) + c0")   # a component of your own</pre>
+<p>Every function has its own help: <code>help(fit_spectrum)</code>,
+<code>help(rio.scan_folder)</code>.</p>
+
+<h2>Driving the window</h2>
+<pre class="tree">from PySide6.QtWidgets import QApplication
+from ramansuite_app.main_window import MainWindow
+
+app = QApplication([])
+w = MainWindow()
+w.ctrl["folder"].setText("data/TFO")        # any control, by name
+w.stages["data"].do_scan()                  # 1 Data: Scan folder
+fit = w.stages["fit"]
+fit.add_term("lorentzian")                  # 3 Fit: Add peak
+fit.do_fit_all()                            # Fit all
+fit.do_final_fit(confirm=False)
+w.stages["peaks"].do_track()                # 4 Peaks
+report = w.stages["report"]
+report.write_draft(confirm=False)
+report.publish(["pdf", "tex"])</pre>
+
+<h2>Getting results out</h2>
+<ul>
+<li>Every result is a CSV file in the project folder, ready for Python, Origin or Excel.</li>
+<li><span class="ui">Copy</span> on any table puts it on the clipboard, tab separated.</li>
+</ul>
+<p class="see">See also: <a data-page="extending">Extending RamanSuite</a></p>

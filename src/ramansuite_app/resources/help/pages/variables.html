@@ -1,0 +1,38 @@
+<h1>File names and variables</h1>
+<p>A series is measured against something. RamanSuite knows <b>Temperature</b> (K),
+<b>Magnetic field</b> (T), <b>Electric field</b> (kV/cm), <b>Pressure</b> (GPa) and <b>Doping</b>
+(%), and any variable you name yourself (strain, time, position, power&hellip;). Each spectrum
+carries a value of each; every stage (Peaks, Physics, Figures, Report) plots and fits
+against them.</p>
+
+<h2>Read from the file names</h2>
+<p>Rules read each value from the file name. For <span class="file">YMO_2.5GPa_0.5T_11K.txt</span>:</p>
+<table>
+<tr><th>Variable</th><th>Rule</th><th>Value</th></tr>
+<tr><td>Pressure</td><td>the number before <code>GPa</code></td><td>2.5</td></tr>
+<tr><td>Magnetic field</td><td>the number before <code>T</code></td><td>0.5</td></tr>
+<tr><td>Temperature</td><td>the number before <code>K</code></td><td>11</td></tr>
+</table>
+<p>The common ones (K, T, GPa, kV/cm, %) work without setting anything up.</p>
+
+<h3>Adding a rule</h3>
+<ol>
+<li>1 Data &rsaquo; <span class="ui">Metadata rules&hellip;</span></li>
+<li><b>Add a variable</b>: its name, its unit, and the text next to its number, and whether the number
+<i>comes after</i> (11<b>K</b>) or <i>comes before</i> (<b>run</b>12) the text.</li>
+<li>The example shows the value it reads from your first file: check it, then
+<span class="ui">Add this rule</span>.</li>
+<li><span class="ui">Test</span> shows what every rule reads from every file;
+<span class="ui">Apply and rescan</span> uses them.</li>
+</ol>
+<p>Rules can be saved (<span class="ui">Save as&hellip;</span>) and loaded for the next project
+(<span class="ui">Load&hellip;</span>). A rule may also be a regular expression for unusual names.</p>
+
+<h2>Typed in</h2>
+<p>When the names do not say it, type the values: in the spectra table of 1 Data, or by picking
+the variable in an <b>against</b> list (4 Peaks, 5 Physics): one marked <i>not set</i> asks for
+a value for each spectrum. <i>Your own variable&hellip;</i> defines a new one with its name and
+unit.</p>
+<div class="saves">Kept in <i>01 Raw Data</i> as <span class="file">variables.csv</span> and
+<span class="file">variables.json</span>, and restored with the project.</div>
+<p class="see">See also: <a data-page="data">1 Data</a> &middot; <a data-page="peaks">4 Peaks</a></p>

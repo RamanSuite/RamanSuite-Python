@@ -1,0 +1,90 @@
+<h1>7&nbsp; Report</h1>
+<p>Writes the analysis up as a paper (a journal article, a magazine feature or a thesis
+chapter) with your figures, tables and equations, ready to edit and to publish as PDF,
+LaTeX or a web page. The preview on the right is the page as it will print;
+<b>double-click anything in it</b> to edit it.</p>
+<figure class="shot"><img src="images/stage_report.png" alt="Report stage"><figcaption>A draft
+written from the analysis, as a two-column scientific article.</figcaption></figure>
+
+<h2>1 Start: the title page and the draft</h2>
+<dl class="ctl">
+<dt>Title &middot; Authors &middot; Affiliation &middot; Date &middot; Keywords &middot; Abstract</dt>
+<dd>The title block. Maths works here too (<code>Q$^2$ Lab</code>). Your authors and affiliation
+are remembered for the next report.</dd>
+<dt>Look</dt><dd><b>Scientific article</b> (serif, numbered sections, journal layout),
+<b>Magazine feature</b> (a coloured title band, a large lead, sans-serif headings, a drop cap) or
+<b>Thesis chapter</b> (one wide column). <b>Columns</b>: two or one. <b>Paper</b>: A4 or US Letter.</dd>
+<dt>Measurement conditions&hellip;</dt><dd>The same as in 1 Data. The button says how many the
+report still needs.</dd>
+<dt>Write the draft</dt><dd>Writes the whole paper from the analysis, from what is ticked:</dd>
+</dl>
+<table>
+<tr><th>Section</th><th>Written from</th></tr>
+<tr><td>Title, abstract</td><td>The sample, the series, how each mode shifts and broadens, the
+fitted anharmonic constants</td></tr>
+<tr><td>Experimental details</td><td>The measurement conditions, the spectral range, the number of
+spectra and the range of the variable, and every correction applied</td></tr>
+<tr><td>Raman spectra</td><td>A stacked figure of the series</td></tr>
+<tr><td>Line-shape analysis</td><td>The model in words (&ldquo;three Lorentzian peaks on a linear
+background&rdquo;), each line shape's equation, the worst R&sup2;, a fit with its components and
+residual, and a table of every peak's parameters with errors, written as 350.12(3)</td></tr>
+<tr><td>Temperature dependence</td><td>Figures of every peak's position and width, and how much
+each softens and broadens</td></tr>
+<tr><td>Anharmonic decay</td><td>The Klemens (or Balkanski) equation, the fit, its figure and its
+parameters with errors</td></tr>
+<tr><td>Further figures</td><td>Every figure saved in 6 Figures, with its caption</td></tr>
+<tr><td>Conclusions, references</td><td>Klemens and Balkanski, cited where used</td></tr>
+</table>
+<p>What only you can write (the material, the instrument details not entered, the
+interpretation) is left as a <span style="background:#fff4dc;color:#9a5b00"><i>[highlighted
+gap]</i></span>. Writing a new draft asks first, since it replaces your edits.</p>
+
+<h2>2 Edit: block by block</h2>
+<p>The outline lists the paper's blocks: sections (numbered), paragraphs (&para;), equations,
+figures and tables (numbered), references, new pages. Select one to edit it underneath.</p>
+<dl class="ctl">
+<dt>+ Section, + Subsection, + Text, + Equation, + Figure, + Table, + References, + New page</dt>
+<dd>Added after the selected block. <b>Move up / down, Duplicate, Delete.</b></dd>
+<dt>Text</dt><dd>Paragraphs, separated by a blank line. Maths in LaTeX: <code>$\omega_0$</code> in
+the line, <code>$$\Gamma(T) = \Gamma_0 + A[1+2n]$$</code> on its own. <code>**bold**</code>,
+<code>*italic*</code>, <code>\textbf{}</code>, <code>\emph{}</code>.
+<code>[[ ]]</code> marks a gap. The preview follows as you type.</dd>
+<dt>Equation</dt><dd>One displayed equation in LaTeX, numbered (1), (2)&hellip;</dd>
+<dt>Figure</dt><dd><span class="ui">Pick a saved figure&hellip;</span> lists every figure saved in the
+project, with a preview, its caption and where it is; or browse for any image.
+<span class="ui">From the Figures stage</span> takes the figure set up there now. Caption, width,
+and <i>across both columns</i>. The editor names the file it came from.</dd>
+<dt>Table</dt><dd>Edit the cells (the first row is the header; maths allowed); add or remove rows
+and columns; <span class="ui">Paste</span> cells copied from Excel or Origin. Caption, and across
+both columns.</dd>
+<dt>References</dt><dd>One per line, numbered [1], [2]&hellip;; cite them in the text as [1].</dd>
+</dl>
+
+<h2>3 LaTeX: the source itself</h2>
+<figure class="shot"><img src="images/report_latex.png" alt="LaTeX tab"></figure>
+<p>The whole report as a LaTeX article (amsmath, graphicx, booktabs). Edit anything
+(packages, layout, a journal's class), and from then on Publish uses your version.
+<span class="ui">Make again from the document</span> discards your edits and rebuilds it;
+<span class="ui">Compile PDF</span> runs pdflatex here (MiKTeX, TeX Live or MacTeX);
+<span class="ui">Copy all</span> for Overleaf.</p>
+
+<h2>4 Publish</h2>
+<table>
+<tr><th>Output</th><th>What it is</th></tr>
+<tr><td>PDF, exactly as the preview</td><td>Printed by the web browser on the computer (Edge,
+Chrome). Needs nothing else.</td></tr>
+<tr><td>PDF typeset by LaTeX</td><td>From the LaTeX source, by pdflatex
+(<span class="file">&hellip;_latex.pdf</span>).</td></tr>
+<tr><td>LaTeX source and figures</td><td><span class="file">.tex</span> with its figures beside it,
+for a journal or Overleaf.</td></tr>
+<tr><td>Web page</td><td><span class="file">.html</span>, opens in any browser, maths included.</td></tr>
+</table>
+<p>Choose the file name, press <span class="ui">Publish</span>; then <span class="ui">Open the
+PDF</span>, <span class="ui">Open the folder</span> or <span class="ui">Save a copy&hellip;</span>.</p>
+<figure class="shot"><img src="images/report_magazine.png" alt="Magazine look"><figcaption>The same
+report as a magazine feature.</figcaption></figure>
+<div class="saves"><b>Leaves behind:</b> <i>06 Report</i>: <span class="file">report.json</span> (the
+report as edited, reopened with the project), its figures, and what was published.</div>
+<div class="tip">Each look is one stylesheet in <span class="file">resources/report</span>
+(<i>article.css</i>, <i>magazine.css</i>, <i>thesis.css</i>): change the fonts or colours there and
+every report follows.</div>

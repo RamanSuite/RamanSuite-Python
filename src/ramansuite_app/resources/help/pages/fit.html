@@ -1,0 +1,162 @@
+<h1>3&nbsp; Fit</h1>
+<p>Builds a model (peaks on a background), fits it to one spectrum, then to the whole
+series. One model serves every spectrum; each spectrum keeps its own solution.</p>
+<figure class="shot"><img src="images/stage_fit.png" alt="Fit stage"><figcaption>Three Lorentzians
+on a linear background: the parameters on the left, the fit, its components and the residual on
+the right.</figcaption></figure>
+
+<h2>What to fit</h2>
+<dl class="ctl">
+<dt>Source &middot; Folder&hellip;</dt><dd>Which data: raw, any correction step, the end of the
+chain, or any folder of spectra on disk.</dd>
+<dt>Spectrum</dt><dd>The one on screen. Selecting another shows its own fit, if it has one.</dd>
+<dt>Fit range &middot; Pick &middot; Full</dt><dd>The Raman-shift window fitted. Type it,
+<span class="ui">Pick</span> and drag across the plot, or drag its edges (the grey handles).</dd>
+</dl>
+
+<h2>Building the model</h2>
+<dl class="ctl">
+<dt>Peak &middot; Add peak</dt><dd>Adds one peak of the chosen line shape, its starting values
+guessed from the spectrum on screen (for a Voigt, whose <i>A</i> is an area, the area that
+makes it as tall as the data). With <b>click adds a peak</b> ticked above the plot, a click places
+it exactly where you click.</dd>
+<dt>wG &middot; fix (Voigt)</dt><dd>The instrument resolution, the spectrometer's Gaussian FWHM.
+Every Voigt's <i>wG</i> is set to it, its <i>wL</i> chosen so the peak keeps its width and its
+area so it keeps its height. With <b>fix</b> ticked wG is held there in the fit; untick a peak's
+own <b>Fix</b> in the table to let just that one move. Asked for with the first Voigt if the
+measurement conditions do not give it.</dd>
+<dt>Background &middot; Add background</dt><dd>Constant, linear, quadratic, cubic, Drude, MFL,
+exponential tail, power law, Bose continuum, <i>sloppyGauss</i>&hellip; Several can be combined.</dd>
+<dt>Auto-model</dt><dd>Finds the peaks for you: every maximum standing <b>Threshold &times; noise
+&sigma;</b> above the noise, at most <b>Number</b> of them, optionally <b>Include shoulders</b>
+(overlapping peaks without a maximum of their own) and <b>Keep only the strongest</b>. It shows
+what it found before the peaks are added.</dd>
+<dt>Seed from data</dt><dd>Restarts every peak's values from the spectrum on screen (positions,
+heights and widths measured from the data).</dd>
+<dt>New component&hellip;</dt><dd>Your own line shape or background, written as a formula
+<code>f(x) = &hellip;</code>, previewed, and added to the library for every project; see
+<a data-page="extending">Extending RamanSuite</a>.</dd>
+<dt>Background&hellip;</dt><dd>Models the background on its own. <b>Fit to</b> says what it is
+fitted to: <i>the data, with the peaks masked</i> (each found peak and a few FWHM around it, plus
+any ranges you type); <i>a curve through points I place</i> (press <span class="ui">Place
+points</span> and click where the background is: a smooth curve is drawn through the points
+and the model is fitted to it; click a point again to remove it); or <i>the data under a curve I
+place</i> (the same points draw a line, and the data at or under it are fitted). Build a
+background with <span class="ui">Add background</span> from the same list as here (a
+sloppy Gaussian asks where its Gaussians sit), then <span class="ui">Fit background</span>,
+or <span class="ui">Compare models</span> to fit every background and continuum shape (alone and
+with a constant) to the same points and rank them by AIC. Each shape is started where it best
+fits the points, and here <i>background &le; data</i> means within the noise of them, since
+they are background already. A shape that goes to zero at one end (Drude, MFL, a Bose tail)
+cannot follow a raised background alone. R&sup2; below 0 says so: add a constant.
+<span class="ui">Send to the fit</span>
+puts the chosen one in place of the main model's background, with its values and bounds; tick
+<b>hold it fixed</b> to keep it exactly there while the peaks are fitted on top.</dd>
+<dt>Remove term &middot; Clear model</dt><dd>Removes the selected term, or all of them.</dd>
+</dl>
+<div class="tip"><b>sloppyGauss</b>: a curved baseline drawn as a sum of broad, non-negative
+Gaussians: choose how many and where their centres sit, their starting width, and how far each
+centre may move (<b>&plusmn; cm<sup>&minus;1</sup></b>; 0 holds it fixed). Optionally a constant
+offset too.</div>
+
+<h2>The parameter tables</h2>
+<p>Peaks in one table, background and continuum in the other. One row per parameter:</p>
+<table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td>Term &middot; Name</td><td>The term, and the name you give the peak (e.g. A<sub>g</sub>(1)),
+used everywhere afterwards: Peaks, Physics, figures, report.</td></tr>
+<tr><td>Parameter &middot; Value</td><td>xc centre, A height or area, w FWHM&hellip; and its value.
+Type a value to start from it. A new width keeps the peak as tall as it was.</td></tr>
+<tr><td>Fix</td><td>Hold the value; it is not fitted.</td></tr>
+<tr><td>Lower &middot; Upper</td><td>Bounds. With <b>drag bounds</b> ticked, the selected parameter's
+bounds are handles on the plot.</td></tr>
+<tr><td>Fix bounds</td><td>Keep these bounds as typed: <i>refine</i> will not ease them open.</td></tr>
+<tr><td>Tie</td><td>Make this parameter equal another: type its name (e.g. <code>lorentzian1.w</code>)
+and two peaks share one width.</td></tr>
+</table>
+<p><span class="ui">&#10697; Undock</span> moves the tables to a window of their own, large enough
+for many peaks; close it to put them back.</p>
+
+<h2>Fitting</h2>
+<dl class="ctl">
+<dt>Fit spectrum (F5) &middot; Fit all (Shift+F5)</dt><dd>One spectrum, or every ticked spectrum.</dd>
+<dt>Batch order</dt><dd><i>low &rarr; high</i> or <i>high &rarr; low</i> in the series variable, or
+<i>custom</i>: choose which spectra and in what order.</dd>
+<dt>Seed</dt><dd>Where each spectrum in a batch starts: <i>previous</i> (the neighbour's solution,
+best for a smooth series), <i>model</i> (the values in the table), or <i>data</i> (measured
+from that spectrum).</dd>
+<dt>Weights</dt><dd><i>none</i>, <i>poisson</i> (each point weighted by 1/&radic;counts,
+for photon counting) or <i>inverse</i> (by 1/|counts|, which favours the weak parts).</dd>
+<dt>Solver &middot; Restarts</dt><dd><i>auto</i>, <i>lsqnonlin</i> (bounded least squares, with
+errors) or <i>fminsearch</i>; with restarts, the fit is repeated from perturbed starts and the
+best kept, spread over several cores where available.</dd>
+<dt>refine</dt><dd>After the fit, up to three more passes. In each, every parameter resting on
+one of its bounds has that bound eased out by a tenth of its range (never past the limit the
+line shape itself sets, so an amplitude never goes negative), and the fit is run again from where
+it stopped. A pass is kept only if &chi;&sup2; improves, so refining can only leave the fit as good
+or better. Untick it to hold a peak exactly within its bounds, and for the quickest fit.</dd>
+<dt>Bounds</dt><dd><i>manual</i>: the bounds in the table, as you set them; any left infinite are
+given finite ones from the data when a peak is added. <i>auto (data)</i>: before every fit each
+peak is measured in the data (its maximum, the floor under it, its half-height points)
+and bounded from that: the centre within half its half-width either side (tight for a
+sharp peak, wide for a broad one), the width from a quarter to three times the measured FWHM, the
+amplitude from 0 to 1.5&times; the data's height there. Backgrounds are bounded by the data's
+range. Tick <b>Fix bounds</b> to keep your own for a parameter.</dd>
+<dt>fit on select</dt><dd>Selecting a spectrum that has not been fitted fits it at once.</dd>
+<dt>Bg</dt><dd>A condition on the background (every term that is not a peak): <i>each term
+&ge; 0</i> (the default: every background and continuum term stays positive); <i>free</i>;
+<i>bg &le; raw</i> or <i>bg &lt; raw</i> (never above the data); <i>0 &le; bg &le; raw</i> or
+<i>0 &lt; bg &lt; raw</i> (and never negative, every term positive). Keeps a background from
+eating a peak.</dd>
+<dt>While it fits</dt><dd>The progress window shows the time taken, about how long is left (in
+a batch, from the spectra already done; for one spectrum, how long the last fit took), and the
+sum of squares as it falls. <span class="ui">Stop</span> ends the run at once and keeps nothing
+from it: the parameters, and any earlier fits, are as they were.</dd>
+<dt>Fit this peak &middot; Each peak</dt><dd>Above the Peaks table. <b>Fit this peak</b> fits
+only the selected peak, over its own stretch of the spectrum (about 3 FWHM either side, inside
+the fit range), with every other peak and the background held as they are; <b>Each peak</b> does
+this for every peak in turn, strongest first. The values found are written in as start values
+(nothing else changes), and <span class="ui">Fit spectrum</span> then fits everything
+from there. The quickest way to a good start for a crowded spectrum. Stop keeps nothing.</dd>
+<dt>Reset to start</dt><dd>Puts the model back as it was before the last fit.</dd>
+</dl>
+
+<h2>Judging a fit</h2>
+<ul>
+<li><b>R&sup2;</b> under the buttons; <span class="ui">Details&hellip;</span>: adjusted R&sup2;, RMSE,
+&chi;&sup2;, AIC and BIC, points, free parameters, solver, and any parameter held at a bound.</li>
+<li>The <b>residual</b> under the plot should be noise: structure in it means a missing peak or
+the wrong shape.</li>
+<li><span class="ui">Results&hellip;</span>: tables of goodness of fit, parameters with standard
+errors and confidence intervals, and peak properties (centre, FWHM, height, area), per spectrum.</li>
+<li>Above the plot: <b>components</b>, <b>on background</b> (each peak drawn over its own
+extent, standing on the background but not carrying its humps; the background's sum drawn once as
+its own dash-dot line), <b>drag peaks</b> (a hand over the plot: press on or near a peak or a
+background and drag it: sideways moves its centre, up and down its height, and a background
+slides up and down; the table follows as you drag. A centre dragged past its Lower or Upper
+takes them with it, the same width apart, unless <b>Fix bounds</b> is ticked; <b>Fix</b> holds a
+value still),
+<span class="ui">Copy</span> (x, data, each component, fit and residual as columns
+for Origin or Excel), <span class="ui">Pop out</span> (a resizable window; R&sup2; and the
+residual labelled).</li>
+</ul>
+
+<h2>Snapshots</h2>
+<p><span class="ui">Snapshots&hellip;</span> keeps the fit as it is (shapes, values, bounds,
+background) under a name. Restore one, undo the last fit, rename or delete, or select
+several and <span class="ui">Compare</span>: their curves on this spectrum with R&sup2;, RMSE, AIC
+and every parameter side by side. The way to try a model and go back.</p>
+
+<h2>Keeping the result</h2>
+<dl class="ctl">
+<dt>Final save</dt><dd>Accepts the fits: writes every fitted spectrum's parameters to
+<i>03 Fitting/final</i>, the set the Peaks and Physics stages use. Asks first.</dd>
+<dt>Save progress</dt><dd>Keeps where you are (every fit so far, the model, the settings)
+to carry on later. The final set is not touched.</dd>
+<dt>Export CSV&hellip; &middot; Save CSVs&hellip; &middot; Copy</dt>
+<dd>The tables as CSV files, or on the clipboard for Origin or Excel.</dd>
+</dl>
+<div class="saves"><b>Leaves behind:</b> <i>03 Fitting</i>: parameters (CSV, with errors), per
+spectrum (data, fit and components), final, snapshots.</div>
+<p class="see">In depth: <a data-page="shapes">Line shapes and backgrounds</a> &middot;
+<a data-page="fitting">Fitting: errors and good practice</a></p>

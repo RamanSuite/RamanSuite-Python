@@ -1,0 +1,193 @@
+{
+  "Title": "Phonons in TbFeO$_3$ & **friends**",
+  "Authors": "A. Author, B. Author",
+  "Affiliation": "Lab <1>",
+  "Date": "1 January 2026",
+  "Abstract": "First para with $x_1^2$ and \\cite{k1}.\n\nSecond *para* -- with ``quotes'' and 50\\% ~ok.",
+  "Keywords": "Raman; χ″; 2 cm⁻¹",
+  "Style": "thesis",
+  "Columns": 1,
+  "Paper": "Letter",
+  "Tex": "",
+  "Blocks": [
+    {
+      "Id": "id1",
+      "Type": "text",
+      "Text": "inserted first",
+      "Caption": "",
+      "File": "",
+      "Width": 1,
+      "Span": false,
+      "Table": [],
+      "Level": 1,
+      "Source": ""
+    },
+    {
+      "Id": "id2",
+      "Type": "heading",
+      "Text": "Intro & scope",
+      "Caption": "",
+      "File": "",
+      "Width": 1,
+      "Span": false,
+      "Table": [],
+      "Level": 1,
+      "Source": ""
+    },
+    {
+      "Id": "id3",
+      "Type": "text",
+      "Text": "Text with **bold**, *italic*, \\textbf{tb}, \\emph{em}, \\textsc{sc}, \\texttt{tt}, \\ref{fig1}, x\\textsuperscript{2}, [[TODO: fill this]] and [[gap]].\nSame para line two --- dash, a_b, 5 % & # ^ and $$E = mc^2$$ and \\(a<b\\) and \\[c\\].\n\nPara 2: ω = 300 cm⁻¹ ± 2, T ≤ 10 K, 5×10³, Δ, Å, “q” – ok.\\\\ new",
+      "Caption": "",
+      "File": "",
+      "Width": 1,
+      "Span": false,
+      "Table": [],
+      "Level": 1,
+      "Source": ""
+    },
+    {
+      "Id": "id4",
+      "Type": "heading",
+      "Text": "Sub one",
+      "Caption": "",
+      "File": "",
+      "Width": 1,
+      "Span": false,
+      "Table": [],
+      "Level": 2,
+      "Source": ""
+    },
+    {
+      "Id": "id5",
+      "Type": "equation",
+      "Text": "$$\\omega(T) = \\omega_0 - A < B$$",
+      "Caption": "",
+      "File": "",
+      "Width": 1,
+      "Span": false,
+      "Table": [],
+      "Level": 1,
+      "Source": ""
+    },
+    {
+      "Id": "id6",
+      "Type": "figure",
+      "Text": "",
+      "Caption": "A *figure* with $\\chi''$",
+      "File": "figures\\a b.png",
+      "Width": 0.55,
+      "Span": false,
+      "Table": [],
+      "Level": 1,
+      "Source": ""
+    },
+    {
+      "Id": "id7",
+      "Type": "figure",
+      "Text": "",
+      "Caption": "No file yet",
+      "File": "",
+      "Width": 0.1,
+      "Span": true,
+      "Table": [],
+      "Level": 1,
+      "Source": ""
+    },
+    {
+      "Id": "id8",
+      "Type": "table",
+      "Text": "",
+      "Caption": "A table",
+      "File": "",
+      "Width": 1,
+      "Span": true,
+      "Table": [
+        [
+          "Mode",
+          "$\\omega_0$"
+        ],
+        [
+          "A_{1g}",
+          "350.1(2)"
+        ],
+        [
+          "B & 2",
+          "−"
+        ]
+      ],
+      "Level": 1,
+      "Source": ""
+    },
+    {
+      "Id": "id9",
+      "Type": "table",
+      "Text": "",
+      "Caption": "",
+      "File": "",
+      "Width": 1,
+      "Span": false,
+      "Table": [
+        [
+          "Quantity",
+          "Value"
+        ],
+        [
+          "",
+          ""
+        ]
+      ],
+      "Level": 1,
+      "Source": ""
+    },
+    {
+      "Id": "id10",
+      "Type": "heading",
+      "Text": "Two",
+      "Caption": "",
+      "File": "",
+      "Width": 1,
+      "Span": false,
+      "Table": [],
+      "Level": 1,
+      "Source": ""
+    },
+    {
+      "Id": "id11",
+      "Type": "heading",
+      "Text": "Two a",
+      "Caption": "",
+      "File": "",
+      "Width": 1,
+      "Span": false,
+      "Table": [],
+      "Level": 2,
+      "Source": ""
+    },
+    {
+      "Id": "id12",
+      "Type": "pagebreak",
+      "Text": "",
+      "Caption": "",
+      "File": "",
+      "Width": 1,
+      "Span": false,
+      "Table": [],
+      "Level": 1,
+      "Source": ""
+    },
+    {
+      "Id": "id13",
+      "Type": "references",
+      "Text": "[1] Ref one, Phys. Rev. 1 (2000).\n2. Ref two_x\n\nRef three",
+      "Caption": "",
+      "File": "",
+      "Width": 1,
+      "Span": false,
+      "Table": [],
+      "Level": 1,
+      "Source": ""
+    }
+  ],
+  "Version": 1
+}

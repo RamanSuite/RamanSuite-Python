@@ -1,0 +1,53 @@
+<h1>Fitting: errors and good practice</h1>
+
+<h2>What is minimised</h2>
+<div class="formula">&chi;&sup2; = &Sigma;<sub>i</sub> w<sub>i</sub>&sup2; [y<sub>i</sub> &minus; f(x<sub>i</sub>; p)]&sup2;</div>
+<p>over the points in the fit range, by bounded nonlinear least squares (trust-region). Weights:
+<i>none</i> (w = 1), <i>poisson</i> (w = 1/&radic;y: photon counting), <i>inverse</i> (w = 1/|y|).
+A fixed parameter is not varied; a tied one follows its partner; bounds are enforced by the
+solver, not by penalty.</p>
+
+<h2>The numbers you get</h2>
+<table>
+<tr><th>Quantity</th><th>Meaning</th></tr>
+<tr><td>Standard error</td><td>From the covariance matrix (J<sup>T</sup>J)<sup>&minus;1</sup>s&sup2; at the
+solution; s&sup2; = &chi;&sup2;/(N &minus; p).</td></tr>
+<tr><td>Confidence interval</td><td>95 % by default, from the Student t distribution with N &minus; p
+degrees of freedom.</td></tr>
+<tr><td>Correlation</td><td>Between every pair of parameters. Near &plusmn;1 the data fix only a
+combination of the two.</td></tr>
+<tr><td>Peak properties</td><td>Centre, FWHM, height, area of each peak, with errors propagated
+through the full covariance.</td></tr>
+<tr><td>R&sup2;, adjusted R&sup2;, RMSE</td><td>How much of the variation the model explains, and the
+size of what is left.</td></tr>
+<tr><td>AIC, BIC</td><td>&chi;&sup2; penalised for each parameter. Lower is better; a difference below
+about 2 means the data cannot tell two models apart, above about 10 decides it.</td></tr>
+<tr><td>AT BOUND</td><td>A parameter resting on a bound: its error is not meaningful, and the
+bound, not the data, set its value.</td></tr>
+</table>
+
+<h2>Good practice</h2>
+<ul>
+<li><b>Look at the residual.</b> It should be noise. A wiggle at a peak means the wrong shape (try
+Voigt or Fano); a bump means a missing peak; a slope means the wrong background.</li>
+<li><b>Fewer parameters.</b> Add a peak only if the residual or AIC asks for it. Use
+<b>Snapshots &rsaquo; Compare</b> to see two models side by side.</li>
+<li><b>Fit a series in order.</b> <i>Batch order low &rarr; high</i> with <i>Seed: previous</i>: each
+spectrum starts from its neighbour, so a peak is followed rather than re-found.</li>
+<li><b>Bound sensibly.</b> Centres within a few widths, widths above the resolution. With
+<i>refine</i>, bounds the answer rests on are eased open; tick <b>Fix bounds</b> to hold them.</li>
+<li><b>Keep the background under the data.</b> <i>Bg: bg &le; raw</i> stops a broad background from
+taking intensity from a weak peak.</li>
+<li><b>Restarts</b> (2 to 5) protect against a local minimum when peaks overlap strongly.</li>
+<li><b>Read the correlations before believing two numbers.</b> In a Klemens fit over a short range,
+&omega;<sub>0</sub> and C can correlate at 0.999: the data determine one number, not two.</li>
+</ul>
+
+<h2>Speed</h2>
+<p>Every fit uses all the maths threads allowed (Hardware &amp; speed). With <i>Seed: model</i> or
+<i>data</i>, the spectra of a series are independent and are fitted in parallel on a worker pool;
+with <i>Seed: previous</i> they run in order, each from its neighbour. Restarts run in parallel too,
+and stop early once two agree. A hundred
+spectra with five peaks take seconds to a minute on an ordinary laptop.</p>
+<p class="see">See also: <a data-page="shapes">Line shapes and backgrounds</a> &middot;
+<a data-page="fit">3 Fit</a> &middot; <a data-page="bibliography">References</a></p>

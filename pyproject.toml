@@ -1,0 +1,194 @@
+[project]
+name = "ramansuite"
+version = "0.1.0"
+description = "Raman spectroscopy analysis: correction, peak fitting, physics and figures"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.1",
+    "matplotlib>=3.11.2",
+    "pyside6>=6.12.0",
+    "pyqtgraph>=0.14.0",
+    "threadpoolctl>=3.5",
+]
+
+[project.scripts]
+ramansuite-cli = "ramansuite_app:main"
+
+[project.gui-scripts]
+ramansuite = "ramansuite_app:main"
+
+[dependency-groups]
+dev = [
+    "briefcase>=0.4.7",
+    "pillow>=13.0.0",
+    "playwright>=1.65.2",
+    "pytest>=8",
+    "pytest-playwright>=0.10.0",
+    "pytest-qt>=4.5.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ramansuite", "src/ramansuite_app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+qt_api = "pyside6"
+
+# ---------------------------------------------------------------------------
+#  Installers (Briefcase): Windows .msi, macOS .dmg, Linux AppImage / .deb
+#    uv run briefcase create windows && uv run briefcase build windows
+#    uv run briefcase package windows --adhoc-sign     -> dist/RamanSuite-<version>.msi
+# ---------------------------------------------------------------------------
+[tool.briefcase]
+project_name = "RamanSuite"
+bundle = "org.ramansuite"
+version = "0.1.0"
+url = "https://github.com/RamanSuite/RamanSuite-Python"
+license.file = "LICENSE"
+author = "RamanSuite"
+
+[tool.briefcase.app.ramansuite-app]
+formal_name = "RamanSuite"
+description = "Raman spectroscopy analysis"
+long_description = """Load a folder of spectra, correct them, build and fit a model, follow the
+peaks across the series, fit the physics, draw publication figures and write
+the report: the whole analysis of a Raman series in one program."""
+icon = "packaging/icons/ramansuite"
+sources = ["src/ramansuite", "src/ramansuite_app"]
+test_sources = ["tests"]
+requires = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "pyside6>=6.7",
+    "pyqtgraph>=0.13",
+    "threadpoolctl>=3.5",
+]
+test_requires = ["pytest", "pytest-qt"]
+
+[tool.briefcase.app.ramansuite-app.windows]
+requires = []
+# What RamanSuite does not use: Qt's design tools, QML, 3D, multimedia, charts,
+# debug resources, and build leftovers nested past Windows' path limit.
+cleanup_paths = [
+    # parts of the libraries the program never loads: fewer files, a quicker install
+    "src/app_packages/pyqtgraph/examples",
+    "src/app_packages/pyqtgraph/opengl",
+    "src/app_packages/pyqtgraph/flowchart",
+    "src/app_packages/pyqtgraph/console",
+    "src/app_packages/pyqtgraph/jupyter",
+    "src/app_packages/matplotlib/mpl-data/sample_data",
+    "src/app_packages/matplotlib/backends/web_backend",
+    "src/app_packages/**/objects-RelWithDebInfo",
+    "src/app_packages/PySide6/qml",
+    "src/app_packages/PySide6/include",
+    "src/app_packages/PySide6/typesystems",
+    "src/app_packages/PySide6/glue",
+    "src/app_packages/PySide6/scripts",
+    "src/app_packages/PySide6/metatypes",
+    "src/app_packages/PySide6/assistant.exe",
+    "src/app_packages/PySide6/balsam.exe",
+    "src/app_packages/PySide6/balsamui.exe",
+    "src/app_packages/PySide6/designer.exe",
+    "src/app_packages/PySide6/linguist.exe",
+    "src/app_packages/PySide6/lrelease.exe",
+    "src/app_packages/PySide6/lupdate.exe",
+    "src/app_packages/PySide6/qmlcachegen.exe",
+    "src/app_packages/PySide6/qmlformat.exe",
+    "src/app_packages/PySide6/qmlimportscanner.exe",
+    "src/app_packages/PySide6/qmllint.exe",
+    "src/app_packages/PySide6/qmlls.exe",
+    "src/app_packages/PySide6/qmltyperegistrar.exe",
+    "src/app_packages/PySide6/qsb.exe",
+    "src/app_packages/PySide6/rcc.exe",
+    "src/app_packages/PySide6/svgtoqml.exe",
+    "src/app_packages/PySide6/uic.exe",
+    "src/app_packages/PySide6/Qt63D*",
+    "src/app_packages/PySide6/Qt3D*",
+    "src/app_packages/PySide6/Qt6Quick3D*",
+    "src/app_packages/PySide6/QtQuick3D*",
+    "src/app_packages/PySide6/Qt6QuickControls2*",
+    "src/app_packages/PySide6/Qt6Labs*",
+    "src/app_packages/PySide6/Qt6Designer*",
+    "src/app_packages/PySide6/QtDesigner*",
+    "src/app_packages/PySide6/Qt6Multimedia*",
+    "src/app_packages/PySide6/QtMultimedia*",
+    "src/app_packages/PySide6/av*.dll",
+    "src/app_packages/PySide6/sw*.dll",
+    "src/app_packages/PySide6/Qt6Charts*",
+    "src/app_packages/PySide6/QtCharts*",
+    "src/app_packages/PySide6/Qt6DataVisualization*",
+    "src/app_packages/PySide6/QtDataVisualization*",
+    "src/app_packages/PySide6/Qt6Graphs*",
+    "src/app_packages/PySide6/QtGraphs*",
+    "src/app_packages/PySide6/Qt6Bluetooth*",
+    "src/app_packages/PySide6/QtBluetooth*",
+    "src/app_packages/PySide6/Qt6Nfc*",
+    "src/app_packages/PySide6/QtNfc*",
+    "src/app_packages/PySide6/Qt6SerialBus*",
+    "src/app_packages/PySide6/QtSerialBus*",
+    "src/app_packages/PySide6/Qt6Sensors*",
+    "src/app_packages/PySide6/QtSensors*",
+    "src/app_packages/PySide6/Qt6TextToSpeech*",
+    "src/app_packages/PySide6/QtTextToSpeech*",
+    "src/app_packages/PySide6/Qt6RemoteObjects*",
+    "src/app_packages/PySide6/QtRemoteObjects*",
+    "src/app_packages/PySide6/Qt6Scxml*",
+    "src/app_packages/PySide6/QtScxml*",
+    "src/app_packages/PySide6/Qt6StateMachine*",
+    "src/app_packages/PySide6/QtStateMachine*",
+    "src/app_packages/PySide6/Qt6SpatialAudio*",
+    "src/app_packages/PySide6/QtSpatialAudio*",
+    "src/app_packages/PySide6/Qt6Location*",
+    "src/app_packages/PySide6/QtLocation*",
+    "src/app_packages/PySide6/plugins/designer",
+    "src/app_packages/PySide6/plugins/multimedia",
+    "src/app_packages/PySide6/plugins/assetimporters",
+    "src/app_packages/PySide6/plugins/sceneparsers",
+    "src/app_packages/PySide6/plugins/renderers",
+    "src/app_packages/PySide6/plugins/renderplugins",
+    "src/app_packages/PySide6/plugins/geometryloaders",
+    "src/app_packages/PySide6/plugins/canbus",
+    "src/app_packages/PySide6/plugins/sensors",
+    "src/app_packages/PySide6/plugins/texttospeech",
+    "src/app_packages/PySide6/plugins/scxmldatamodel",
+    "src/app_packages/PySide6/plugins/qmltooling",
+    "src/app_packages/PySide6/plugins/geoservices",
+    "src/app_packages/PySide6/resources/*.debug.pak",
+    "src/app_packages/PySide6/resources/v8_context_snapshot.debug.bin",
+    # The libraries' own test suites (a third of all the files: pandas alone has
+    # 1,100) and the translations of an English-only app. Installing is slow
+    # because of the number of files, each written and virus-scanned.
+    "src/app_packages/**/tests",
+    "src/app_packages/PySide6/translations/*.qm",
+    "src/app_packages/PySide6/translations/qtwebengine_locales/[a-d]*.pak",
+    "src/app_packages/PySide6/translations/qtwebengine_locales/en-GB.pak",
+    "src/app_packages/PySide6/translations/qtwebengine_locales/e[s-z]*.pak",
+    "src/app_packages/PySide6/translations/qtwebengine_locales/[f-z]*.pak",
+]
+# The MSI: per-machine or per-user (asked at install), upgrade in place,
+# Start menu entry, uninstall from Settings.
+system_installer = "ask"
+
+[tool.briefcase.app.ramansuite-app.macOS]
+requires = []
+universal_build = false
+
+[tool.briefcase.app.ramansuite-app.linux]
+requires = []
+
+[tool.briefcase.app.ramansuite-app.linux.appimage]
+manylinux = "manylinux_2_28"
+system_requires = []
+linuxdeploy_plugins = ["DEPLOY_GTK_VERSION=3 gtk"]
+
+[tool.briefcase.app.ramansuite-app.linux.system.debian]
+system_runtime_requires = ["libegl1", "libxkbcommon-x11-0", "libxcb-cursor0", "libgl1", "libnss3",
+                           "libxcomposite1", "libxdamage1", "libxrandr2", "libxtst6", "libasound2t64"]

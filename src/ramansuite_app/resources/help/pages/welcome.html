@@ -1,0 +1,65 @@
+<h1>RamanSuite</h1>
+<p class="tagline">From raw spectra to a finished paper, in one program.</p>
+<p>RamanSuite takes a series of Raman spectra (against temperature, magnetic or electric
+field, pressure, doping or any variable of your own) and carries it through every step of
+the analysis: reading and cleaning the data, instrument corrections, line-shape fitting with real
+error bars, following each phonon across the series, fitting the physics (anharmonic decay,
+power laws, order parameters, your own formula), drawing publication figures, and writing the
+report as a journal-style paper. It runs on its own. Version {{version}}.</p>
+
+<figure class="shot"><img src="images/overview.png" alt="RamanSuite"><figcaption>The window: the
+seven stages on the left rail, the project's folders below them, the work in the middle and the
+plot on the right.</figcaption></figure>
+
+<h2>The seven stages</h2>
+<div class="flow"><span>1 Data</span><i>&rarr;</i><span>2 Correct</span><i>&rarr;</i>
+<span>3 Fit</span><i>&rarr;</i><span>4 Peaks</span><i>&rarr;</i><span>5 Physics</span><i>&rarr;</i>
+<span>6 Figures</span><i>&rarr;</i><span>7 Report</span></div>
+<p>Each stage is one button on the rail (or Ctrl+1 &hellip; Ctrl+7). Work in order the first time;
+afterwards go back to any stage: nothing is lost, and every stage writes its results into
+the project as it goes.</p>
+
+<h2>What it can do</h2>
+<div class="cards">
+<div class="card"><h4>Read anything</h4><p>Text, CSV and instrument exports, a whole folder at
+once. The temperature, field, pressure or doping is read from each file name by rules you can
+see and edit.</p></div>
+<div class="card"><h4>Clean the data</h4><p>Bridge a spike or a dead pixel, cut a range from
+every spectrum, with Undo. Cosmic-ray removal and stitching have their place in the menu.</p></div>
+<div class="card"><h4>Correct the instrument</h4><p>Dark subtraction, Si calibration of the
+Raman shift, white-light filter response, normalisation, and the Bose factor to give
+&chi;''(&omega;), each step shown before and after.</p></div>
+<div class="card"><h4>Fit properly</h4><p>22 line shapes, backgrounds and continua (Lorentzian, Voigt,
+Fano, DHO, Drude, MFL&hellip;) or your own formula; bounds, ties, fixes; automatic peak finding;
+weighted least squares with standard errors, confidence intervals and correlations.</p></div>
+<div class="card"><h4>Fit a whole series</h4><p>Every spectrum in the order of the variable,
+each starting from its neighbour; in parallel on several cores; snapshots to compare models and
+go back.</p></div>
+<div class="card"><h4>Follow every phonon</h4><p>Centre, width, height, area and relative
+intensity of each peak against any variable, with error bars; one peak relative to another.</p></div>
+<div class="card"><h4>Fit the physics</h4><p>Klemens three-phonon and Balkanski four-phonon
+decay, compared by AIC; integrated spectral weight of any band; any model, built in or written
+by you, on any table the suite has made.</p></div>
+<div class="card"><h4>Publication figures</h4><p>Overlay, stacked, panels or colour map; every
+font, colour, line, tick and label; LaTeX text; any figure property; your own plotting script;
+saved with the numbers behind them.</p></div>
+<div class="card"><h4>Write the paper</h4><p>A first draft written from your analysis
+(with equations, figures, tables and errors), edited block by block or as LaTeX,
+published as PDF, LaTeX source or a web page, as a journal article, a magazine feature or a
+thesis chapter.</p></div>
+<div class="card"><h4>Keep it reproducible</h4><p>A project folder holds everything: data at
+every step, fits, figures with their numbers, a note of what made each file, and the report.
+Reopen it and carry on where you stopped.</p></div>
+</div>
+
+<h2>Where to go from here</h2>
+<ul>
+<li>New to RamanSuite: <a data-page="tour">Your first analysis</a> takes a series from files
+to a fitted phonon in ten steps.</li>
+<li>Installing, or giving it to a colleague: <a data-page="start">Installing and starting</a>.</li>
+<li>How the files are organised: <a data-page="projects">Projects and files</a>.</li>
+<li>Each stage in full: the pages under <i>Step by step</i>.</li>
+<li>The physics and the numerics behind the fits: the pages under <i>In depth</i>.</li>
+</ul>
+<p class="muted">Press F1 anywhere to open this help; <span class="ui">? What this stage does</span>
+on the rail opens it at the stage on screen.</p>

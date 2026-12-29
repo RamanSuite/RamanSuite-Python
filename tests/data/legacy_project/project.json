@@ -1,0 +1,8 @@
+{
+  "Name": "Legacy test",
+  "Tool": "RamanSuite",
+  "Created": "2026-11-23 11:35:16",
+  "LastOpened": "2026-11-23 11:35:18",
+  "Structure": "raman.project.layout",
+  "Conditions": "measurement conditions.csv"
+}

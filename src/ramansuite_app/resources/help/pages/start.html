@@ -1,0 +1,54 @@
+<h1>Installing and starting</h1>
+
+<h2>Two ways to have it</h2>
+<table>
+<tr><th>Form</th><th>For</th><th>How</th></tr>
+<tr><td><b>Installer</b><br><span class="file">RamanSuite-&lt;version&gt;.msi</span></td>
+<td>Anyone</td>
+<td>Download it from <i>ramansuite.github.io</i>, run it and follow the steps. It installs
+everything RamanSuite needs. Start RamanSuite from the Start menu. When a new version is out,
+RamanSuite says so and offers to download it.</td></tr>
+<tr><td><b>Source folder</b></td><td>Development, scripting</td>
+<td>With Python 3.12 and <i>uv</i>: <code>uv sync</code>, then <code>uv run ramansuite</code>.</td></tr>
+</table>
+<div class="note">The installed program needs nothing else. To publish a report as a
+LaTeX-typeset PDF you need LaTeX installed (MiKTeX, TeX Live or MacTeX); every other kind of
+report works without it. <b>Help &rsaquo; Uninstall RamanSuite</b> removes the program; your
+projects are always kept.</div>
+
+<h2>The first start</h2>
+<ol>
+<li>The title card shows while the window is built; the first launch takes a little longer than
+the next ones.</li>
+<li>Make a project: <b>File &rsaquo; New project&hellip;</b> (Ctrl+N), choose an empty folder and
+give the project a name, usually the sample's. Everything the analysis writes goes in
+there. See <a data-page="projects">Projects and files</a>.</li>
+<li>Go to <b>1 Data</b> and read your folder of spectra.</li>
+</ol>
+<p>You can also work without a project: the analysis runs the same, but nothing is written to
+disk until you make one, and the stages ask where to save.</p>
+
+<h2>The window</h2>
+<dl class="ctl">
+<dt>The rail (left)</dt>
+<dd>The seven stages, in order. The highlighted one is on screen. Below them, the project's
+folders: the one written last is marked &#9679; and named under <i>Last worked in</i>; hover over
+a folder to see what it holds and when it changed; double-click to open it in Explorer/Finder.</dd>
+<dt>? What this stage does</dt><dd>Opens this help at the page for the stage on screen.</dd>
+<dt>&#9881; Hardware &amp; speed</dt><dd>How hard RamanSuite uses this computer. See
+<a data-page="hardware">Hardware and speed</a>.</dd>
+<dt>The status bar (bottom)</dt>
+<dd>What just happened, the project folder, the last folder written (click it to open it), and
+<b>Log</b>: every message and every file written in this session.</dd>
+<dt>The menu bar</dt>
+<dd><b>File</b> (projects, session), <b>Edit</b> (preferences, hardware),
+<b>Help</b>. (The <b>Data cleaning</b> menu is hidden in this version.)</dd>
+</dl>
+
+<h2>Closing and coming back</h2>
+<p>Each stage saves its results as it finishes (Edit &rsaquo; Preferences &rsaquo; <i>Save each
+stage</i>). <b>File &rsaquo; Save session</b> (Ctrl+S) also keeps the state of the window: the
+model being built, the settings of every stage. <b>File &rsaquo; Open project</b> (Ctrl+O), or
+<b>File &rsaquo; Recent projects</b>, puts it all back.</p>
+<p class="see">See also: <a data-page="tour">Your first analysis</a> &middot;
+<a data-page="projects">Projects and files</a> &middot; <a data-page="prefs">Preferences and habits</a></p>

@@ -1,0 +1,68 @@
+<h1>Common problems</h1>
+
+<h2>Reading data</h2>
+<table>
+<tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>No files found</td><td>Check the <b>Pattern</b> (<code>*.txt</code>, <code>*.dat</code>&hellip;) and
+<b>Recursive</b> if they are in sub-folders.</td></tr>
+<tr><td>A file is marked as not read</td><td>The <b>Load report</b> says why. For an unusual format,
+add a reader (<a data-page="extending">Extending RamanSuite</a>).</td></tr>
+<tr><td>A temperature is missing or wrong</td><td>Type it in the spectra table, or fix the rule in
+<span class="ui">Metadata rules&hellip;</span> (<a data-page="variables">File names and variables</a>).</td></tr>
+<tr><td>Spectra on different grids</td><td>Tick <b>Regrid</b> and scan again.</td></tr>
+<tr><td>A spike or dead pixel</td><td>Data cleaning &rsaquo; Delete points &rsaquo; Bridge.</td></tr>
+</table>
+
+<h2>Corrections</h2>
+<table>
+<tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>Negative intensities after dark subtraction</td><td>Subtract a <i>polynomial fit</i> of the
+dark, or check the dark's exposure matches.</td></tr>
+<tr><td>The filter correction blows up at the edge</td><td>Set <b>flat above</b> and raise the
+<b>floor</b>.</td></tr>
+<tr><td>Bose correction refuses</td><td>Every spectrum needs a Temperature (1 Data).</td></tr>
+<tr><td>Later stages still show uncorrected data</td><td>Choose the corrected <b>Source</b> in 3 Fit
+and 6 Figures.</td></tr>
+</table>
+
+<h2>Fitting</h2>
+<table>
+<tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>A value sits on its bound (AT BOUND)</td><td>Widen the bound, or keep <b>refine</b> ticked.
+If the bound is physical, tick <b>Fix bounds</b> and accept it.</td></tr>
+<tr><td>The background rises into a peak</td><td>Set <b>Bg</b> to <i>bg &le; raw</i>, or use
+<i>sloppyGauss</i>.</td></tr>
+<tr><td>A peak jumps to its neighbour in a series</td><td><i>Seed: previous</i>, order low &rarr;
+high, tighter centre bounds, or tie the widths.</td></tr>
+<tr><td>Structure in the residual</td><td>A missing peak, or the wrong shape: try Voigt, Fano
+or DHO (<a data-page="shapes">Line shapes</a>).</td></tr>
+<tr><td>Errors are huge</td><td>Two parameters are nearly the same thing: look at the
+correlations; fix or tie one.</td></tr>
+<tr><td>I lost a good fit</td><td>Snapshots &rsaquo; restore it, or undo the last fit.</td></tr>
+<tr><td>"No final fits yet" in Peaks</td><td>Fit the spectra and press <b>Final save</b> in 3 Fit.</td></tr>
+</table>
+
+<h2>Figures and report</h2>
+<table>
+<tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>A label shows a square instead of a character</td><td>The font lacks it: write it as TeX
+(<code>cm^{-1}</code>) or choose another font.</td></tr>
+<tr><td>Where did my figure go?</td><td>The line under the caption in 6 Figures &rsaquo; Export, the
+list of saved figures, or the project tree (&#9679; marks the last folder written).</td></tr>
+<tr><td>Write the draft asks for conditions</td><td>Fill the fields marked <i>needed for the
+report</i>; type <i>none</i> where one does not apply.</td></tr>
+<tr><td>PDF via LaTeX fails</td><td>Install MiKTeX / TeX Live / MacTeX, or publish the LaTeX source
+and compile it on Overleaf. The message says which line LaTeX stopped at.</td></tr>
+<tr><td>The browser PDF is not written</td><td>Edge or Chrome is needed; otherwise publish the web
+page and print it from any browser.</td></tr>
+</table>
+
+<h2>The program</h2>
+<table>
+<tr><th>Problem</th><th>What to do</th></tr>
+<tr><td>It is slow</td><td><a data-page="hardware">Hardware and speed</a> &rsaquo; <i>Use
+recommended</i>, or <i>Low-spec</i> on an old laptop.</td></tr>
+<tr><td>Where did it save?</td><td>The link at the bottom right, <b>Log</b>, or the project tree.</td></tr>
+<tr><td>Something went wrong</td><td><b>Log</b> on the status bar lists every message of the
+session; send it with your question.</td></tr>
+</table>

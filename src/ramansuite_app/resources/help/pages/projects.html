@@ -1,0 +1,62 @@
+<h1>Projects and files</h1>
+<p>A project is one folder holding one analysis: the data at every step, the fits, the physics,
+the figures and the report, each in its own sub-folder and each written in plain formats
+(text, CSV, PNG, PDF) that open anywhere without RamanSuite.</p>
+
+<h2>The folders</h2>
+<div class="tree">My sample/
+  project.json                    what the project is, and what is in it
+  measurement conditions.csv      laser, grating, objective, ... (stage 1)
+  01 Raw Data/
+    data/                         the spectra as loaded: 11K.txt, 25K.txt, ...
+    data offset/                  the same, stacked with the offset of stage 1
+    normalized/                   normalised in stage 1 (max, background)
+    references/                   dark, white light, Si standard as picked
+  02 Data Corrected/
+    01 dark subtracted/  02 si corrected/  03 filter corrected/  03b baseline subtracted/
+    04 normalized/  05 bose corrected/
+    final/                        the end of the correction chain
+    calibration/                  the Si fit and the offset applied
+  03 Fitting/
+    parameters/                   every parameter of every spectrum (CSV)
+    per spectrum/                 data, fit and components per spectrum
+    final/                        the accepted set (Final save), used by stages 4 and 5
+    peaks/                        centre, width, height, area per peak
+  04 Physics/
+    anharmonic/  order parameter/  spectral weight/  external/  your analysis/
+  05 Figures/
+    01 Raw Data/  02 Data Corrected/  03 Fitting/  04 Physics/
+      Fig1_spectra/               Fig1_spectra.png .pdf, _data.csv, _about.txt, _caption.txt
+  06 Report/
+    report.json                   the report as you edited it
+    RamanSuite report.pdf .tex .html, figures/
+  Archive/                        earlier output, when you chose to keep it</div>
+<p>Every folder of spectra also has a <span class="file">metadata.csv</span> (the variables of each
+spectrum) and a note of the settings that produced it, so any file can be traced back to the
+data and the choices that made it.</p>
+
+<h2>Saving</h2>
+<dl class="ctl">
+<dt>Automatically, stage by stage</dt>
+<dd>With <i>Save each stage</i> on (Edit &rsaquo; Preferences), each stage writes its folder as it
+finishes. Every write is listed in <b>Log</b> on the status bar.</dd>
+<dt>File &rsaquo; Save session (Ctrl+S)</dt>
+<dd>The state of the window as well: the model being built, the fit range, every stage's
+settings, snapshots, variables. Reopening the project puts it all back.</dd>
+<dt>When output already exists</dt>
+<dd>Edit &rsaquo; Preferences &rsaquo; <i>If output exists</i>: ask each time, move the old output
+to <span class="file">Archive</span> with the date, or replace it.</dd>
+</dl>
+
+<h2>The project tree</h2>
+<p>Under the stages on the rail: the project's folders, with the number of files in each.
+The folder written last is <b>&#9679; bold</b> and named under <i>Last worked in</i>. Hover over a
+folder for what it holds and when it last changed; double-click it to open it.</p>
+
+<h2>Opening a project</h2>
+<p>File &rsaquo; Open project (Ctrl+O) or File &rsaquo; Recent projects. The raw spectra, the
+reference files, the corrections, the fits, the variables, the measurement conditions, the
+snapshots and the report all come back. File &rsaquo; Show project structure lists the folders
+and what each is for.</p>
+<p class="see">See also: <a data-page="start">Installing and starting</a> &middot;
+<a data-page="prefs">Preferences and habits</a></p>

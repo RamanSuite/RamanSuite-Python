@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# installers (Briefcase)
+.briefcase/
+build/
+dist/
+logs/
+
+# made by the tools while they run
+screen.json
+design_ref/
+src/ramansuite_app/resources/help/_guide.html
+
+# notes for the developers only, never published
+development-docs/

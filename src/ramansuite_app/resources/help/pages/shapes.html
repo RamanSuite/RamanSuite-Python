@@ -1,0 +1,97 @@
+<h1>Line shapes and backgrounds</h1>
+<p>The components a model is built from. Every one can be combined with any other, bounded,
+fixed and tied; your own are added with <span class="ui">New component&hellip;</span>
+(<a data-page="extending">Extending RamanSuite</a>). Parameters: <b>xc</b> centre and <b>w</b> FWHM
+in cm<sup>&minus;1</sup>, <b>A</b> height or area as stated.</p>
+
+<h2>Peaks</h2>
+<table>
+<tr><th>Name</th><th>Form</th><th>Use it for</th></tr>
+<tr><td>lorentzian</td><td>A / [1 + 4(x &minus; x<sub>c</sub>)&sup2;/w&sup2;]</td><td>The default phonon:
+a lifetime-broadened excitation.</td></tr>
+<tr><td>gaussian</td><td>A exp[&minus;4 ln2 (x &minus; x<sub>c</sub>)&sup2;/w&sup2;]</td><td>Inhomogeneous
+broadening, disorder, the instrument function.</td></tr>
+<tr><td>voigt</td><td>Gaussian &otimes; Lorentzian (area A, widths w<sub>G</sub>, w<sub>L</sub>), via
+the Faddeeva function</td><td>A phonon (L) seen through the spectrometer's resolution (G).</td></tr>
+<tr><td>pseudoVoigt</td><td>A [&eta; L + (1 &minus; &eta;) G], one width</td><td>A fast approximation
+to the Voigt; &eta; the Lorentzian fraction.</td></tr>
+<tr><td>fano</td><td>A (q + &epsilon;)&sup2; / (1 + &epsilon;&sup2;), &epsilon; = 2(x &minus; x<sub>c</sub>)/w</td>
+<td>A phonon interfering with a continuum (electrons, magnons); |q| &rarr; &infin; gives a
+Lorentzian.</td></tr>
+<tr><td>dho</td><td>A &Gamma; &omega;<sub>0</sub>&sup2; x / [(x&sup2; &minus; &omega;<sub>0</sub>&sup2;)&sup2; +
+&Gamma;&sup2;x&sup2;]</td><td>The damped harmonic oscillator: correct for broad or low-frequency
+modes and soft modes, where the Lorentzian is not.</td></tr>
+<tr><td>breitWigner</td><td>Breit-Wigner-Fano, carbon convention</td><td>Graphite, nanotubes,
+doped carbon (the G band).</td></tr>
+</table>
+
+<h2>Backgrounds</h2>
+<table>
+<tr><th>Name</th><th>Form</th><th>Use it for</th></tr>
+<tr><td>constant, linear, quadratic, cubic</td><td>polynomial</td><td>A flat or gently sloping baseline.</td></tr>
+<tr><td>sloppyGauss</td><td>a sum of broad, non-negative Gaussians at centres you choose</td>
+<td>A curved baseline of any shape that can never dip below zero or eat a peak.</td></tr>
+<tr><td>qepDrude</td><td>A &Gamma; x / (x&sup2; + &Gamma;&sup2;)</td><td>Quasi-elastic scattering, a Drude
+(relaxational) electronic background.</td></tr>
+<tr><td>mfl</td><td>A tanh(&#295;&omega; / 2k<sub>B</sub>T)</td><td>A marginal Fermi liquid
+electronic continuum (see <i>Electronic continua</i> below). T is the spectrum's temperature: fix it.</td></tr>
+<tr><td>memoryFunction</td><td>A x &Gamma; / (x&sup2;(1 + &lambda;)&sup2; + &Gamma;&sup2;),
+&Gamma; = &Gamma;<sub>imp</sub> + C<sub>&alpha;</sub>(x&sup2; + (&beta;k<sub>B</sub>T)&sup2;)<sup>&alpha;/2</sup></td>
+<td>A generalized memory function continuum, from Fermi liquid to marginal Fermi liquid (below).</td></tr>
+<tr><td>expTail</td><td>A e<sup>&minus;x/&tau;</sup> + c<sub>0</sub></td><td>Stray light near the notch or
+edge filter.</td></tr>
+<tr><td>powerLaw, constPower</td><td>A (x + x<sub>0</sub>)<sup>&minus;&alpha;</sup> + c<sub>0</sub>;
+c<sub>0</sub> + A x<sup>n</sup></td><td>Tails and continua of unknown shape.</td></tr>
+<tr><td>boseTail</td><td>A x / (1 &minus; e<sup>&minus;x/x<sub>T</sub></sup>)</td><td>A continuum still
+carrying the Bose factor.</td></tr>
+</table>
+
+<h2>Continua</h2>
+<table>
+<tr><th>Name</th><th>Form</th><th>Use it for</th></tr>
+<tr><td>logisticPlateau</td><td>rise, flat top and decay between two logistic edges</td><td>A bounded
+continuum or a band with sharp edges.</td></tr>
+<tr><td>sigmoidEdge</td><td>A / [1 + e<sup>(x &minus; x<sub>0</sub>)/w</sup>]</td><td>A single step down.</td></tr>
+<tr><td>stretchedExp</td><td>A exp[&minus;(x/x<sub>0</sub>)<sup>&beta;</sup>]</td><td>Kohlrausch relaxation.</td></tr>
+<tr><td>gaussianHump</td><td>a broad Gaussian</td><td>A featureless scattering band.</td></tr>
+</table>
+
+<h2>Electronic continua</h2>
+<p>In a metal, light is also scattered by the electrons themselves, giving a broad continuum under
+the phonons. Its imaginary susceptibility &chi;&Prime;(&omega;) must be odd in frequency,
+&chi;&Prime;(&minus;&omega;) = &minus;&chi;&Prime;(&omega;), and how it rises from zero says how the
+electrons scatter. In the formulas, x is the Raman shift in cm<sup>&minus;1</sup> and T the
+temperature in kelvin: &#295;&omega;/k<sub>B</sub> = 1.4388&nbsp;x kelvin, and k<sub>B</sub>T =
+0.695&nbsp;T cm<sup>&minus;1</sup>.</p>
+<h3>Marginal Fermi liquid (mfl)</h3>
+<p>&chi;&Prime;(&omega;, T) = A tanh(&#295;&omega; / 2k<sub>B</sub>T), the marginal Fermi liquid
+of Varma: it rises linearly, as A&#295;&omega;/2k<sub>B</sub>T, while &#295;&omega; &laquo;
+k<sub>B</sub>T, and is flat, equal to A, from k<sub>B</sub>T up to the cutoff of the electronic
+energies. Fix T at the temperature of the spectrum and fit A.</p>
+<h3>Generalized memory function (memoryFunction)</h3>
+<p>Rather than one empirical shape per kind of metal, the memory function describes them all:</p>
+<p class="formula">&chi;&Prime;(x, T) = A x &Gamma;(x, T) / ( x&sup2;[1 + &lambda;]&sup2; + &Gamma;&sup2;(x, T) ),
+&nbsp;&nbsp; &Gamma;(x, T) = &Gamma;<sub>imp</sub> + C<sub>&alpha;</sub> ( x&sup2; + (&beta;k<sub>B</sub>T)&sup2; )<sup>&alpha;/2</sup></p>
+<table>
+<tr><th>Parameter</th><th>Meaning</th></tr>
+<tr><td>A</td><td>Spectral amplitude</td></tr>
+<tr><td>&Gamma;<sub>imp</sub> (Gimp)</td><td>Impurity scattering rate, cm<sup>&minus;1</sup></td></tr>
+<tr><td>C<sub>&alpha;</sub> (Calpha)</td><td>Strength of the scattering from interactions</td></tr>
+<tr><td>&beta; (beta)</td><td>Weight of temperature against frequency in the scattering rate</td></tr>
+<tr><td>&alpha; (alpha)</td><td>Scattering exponent: 2 for a Fermi liquid, 1 for a marginal Fermi liquid</td></tr>
+<tr><td>&lambda; (lambda)</td><td>Mass renormalisation, taken as a constant</td></tr>
+<tr><td>T</td><td>Measurement temperature, K: fix it at the spectrum's</td></tr>
+</table>
+<p>Fitting &alpha; directly measures how far the electrons are from a Fermi liquid. Start with
+&alpha; fixed (at 2, then 1) and free it once the rest of the fit is stable; &Gamma;<sub>imp</sub>,
+C<sub>&alpha;</sub> and &beta; are strongly correlated over a narrow range, so keep the window wide.
+Taking &lambda; constant is an approximation: done rigorously, &lambda;(&omega;, T) follows from
+&Gamma; by a Kramers-Kronig transformation, with a cutoff at high energy.</p>
+
+<div class="tip">How peaks are drawn: with <b>on background</b> ticked above the plot, each peak is
+drawn standing on the background, as the eye reads it, but kept apart from it: over its own
+extent, on a straight line that meets the background at its two ends, so a hump or a step in the
+background is not copied into every peak. The background itself is drawn once, as its own
+dash-dot line (<i>background (sum)</i>). The fit is the same either way.</div>
+<p class="see">See also: <a data-page="fitting">Fitting: errors and good practice</a> &middot;
+<a data-page="models">Physics models</a></p>

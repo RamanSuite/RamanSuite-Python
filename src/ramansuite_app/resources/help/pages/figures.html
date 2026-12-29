@@ -1,0 +1,117 @@
+<h1>6&nbsp; Figures</h1>
+<p>A figure studio: say what to plot, how to arrange it and how it should look, and see it
+change as you go (untick <b>live</b> to redraw only with <span class="ui">Draw</span>, Ctrl+D).
+Six tabs, left to right; the preview is exactly what is saved, and every figure is saved with
+the numbers behind it.</p>
+<figure class="shot"><img src="images/stage_figures.png" alt="Figures stage"><figcaption>A temperature
+series, stacked and labelled, coloured by temperature.</figcaption></figure>
+
+<h2>1 Data: what to plot</h2>
+<dl class="ctl">
+<dt>Spectra</dt><dd><b>From</b> any stage of the data (raw, each correction, the end of the
+chain); which <b>Spectra</b> (All, Every 2nd, Every 5th, Ends, or Ctrl+click); <b>Colour / order
+by</b> a variable; the <b>Raman shift</b> range; <b>Normalise</b> each to its maximum, its area or
+the range 0 to 1.</dd>
+<dt>Peak parameters against a variable</dt><dd>One or several peaks; centre, FWHM, height, area,
+relative intensity; <b>relative to</b> the strongest or a chosen peak; <b>against</b> any variable.</dd>
+<dt>One fit with its components</dt><dd>Any fitted spectrum: data as points, the fit, each
+component and, if ticked, the residual underneath.</dd>
+<dt>A plot from Physics or Peaks, as on screen</dt><dd>Set the plot up in its own stage (a Klemens
+fit, a spectral weight&hellip;); it is copied and given your style.</dd>
+<dt>Your own script</dt><dd>Python code, with the data under plain names (below).</dd>
+</dl>
+
+<h2>2 Layout: how it is arranged</h2>
+<table>
+<tr><th>Layout</th><th>For</th><th>Settings</th></tr>
+<tr><td>All on one plot</td><td>Comparing a few traces</td><td>(none)</td></tr>
+<tr><td>Stacked</td><td>A series: the classic temperature figure</td><td>Gap between traces (or auto),
+name each trace at its end, keep the y numbers</td></tr>
+<tr><td>One panel each</td><td>Many peaks or spectra side by side</td><td>Columns (0 = auto), same y
+scale in every panel</td></tr>
+<tr><td>Colour map</td><td>Intensity as colour against shift and the variable</td><td>Colour map,
+colour bar</td></tr>
+</table>
+<figure class="shot"><img src="images/figures_peaks.png" alt="Peaks in panels"><figcaption>Peak
+positions, one panel per phonon, sharing the temperature axis.</figcaption></figure>
+
+<h2>3 Style: how it looks</h2>
+<figure class="shot"><img src="images/figures_style.png" alt="Style tab"></figure>
+<dl class="ctl">
+<dt>Ready-made style</dt><dd><i>Journal</i> (Times, 9 pt, thin lines, ticks in, minor ticks),
+<i>Presentation</i> (Arial, 16 pt, thick lines, ticks out), <i>Screen</i>. Then change anything.</dd>
+<dt>Text</dt><dd>Any installed font (type its name), size, colour, bold title, bold numbers.</dd>
+<dt>Lines and points</dt><dd>Line width and style (solid, dashed, dotted, dash-dot, none), marker
+(circle, square, diamond, triangle, cross, plus, dot) and its size, <b>opacity</b>, error bars and
+their cap width.</dd>
+<dt>Colours</dt><dd>By the variable through a colour map (turbo, parula, viridis, jet, hot, cool,
+winter, copper, blue-red, gray), all one colour, or distinct colours. <b>Fill under curves</b>
+with its own opacity, as the line's colour or one colour. Fit and data colours; fit components
+dashed, solid, dotted or dash-dot; the residual as a line, points, stems or shaded, in its own
+colour.</dd>
+<dt>Axes and ticks</dt><dd>Axis line width, ticks inside / outside / both, tick length, minor ticks,
+box, grid (none, major, major and minor), the background around and inside the axes.</dd>
+</dl>
+
+<h2>4 Text: labels, legend, axes</h2>
+<ul>
+<li><b>Text is written in</b> TeX (<code>cm^{-1}</code>, <code>\alpha</code>, <code>x_0</code>),
+LaTeX (<code>$\mathrm{cm}^{-1}$</code>, <code>$T_\mathrm{N}$</code>) or plain text, for the title,
+axis labels, legend, trace names and tick numbers.</li>
+<li><b>Title, x and y labels</b>: empty = automatic (shown greyed in the box), a space = none.</li>
+<li><b>Legend</b>: none, best place, a corner, or outside; with or without a frame.
+<b>Colour bar</b> with its label.</li>
+<li><b>Limits</b> for x and y (blank = automatic); <b>log x</b>, <b>log y</b>, <b>reverse x</b>.</li>
+<li><b>Residual label</b> for fits; <b>Names of the traces</b>: type a new name beside any trace,
+in TeX or LaTeX.</li>
+<li><b>Drag any label or legend</b> with the mouse to put it where you want: the names beside
+stacked spectra, the legend, notes and equations, in every plot of the program. In the preview
+the place is remembered, and the export, the copy and the pop-out keep it. <b>Double-click</b> a
+label to put it back. (Titles and axis labels stay where they belong.)</li>
+</ul>
+
+<h2>5 Export: size, format, saving</h2>
+<dl class="ctl">
+<dt>Size</dt><dd>Journal one column (8.5 cm), 1.5 columns, two columns (17.8 cm), slide, poster, or
+your own width &times; height in cm.</dd>
+<dt>Resolution &middot; Formats</dt><dd>300, 600 or 1200 dpi; png, pdf (vector), svg, tif, fig.</dd>
+<dt>Name &middot; Caption &middot; Save in the project (Ctrl+E)</dt><dd>Saved to
+<span class="file">05 Figures/&lt;section&gt;/&lt;name&gt;/</span>: the image in each format, the numbers
+behind it (<span class="file">_data.csv</span>), a note of what made it (<span class="file">_about.txt</span>)
+and the caption. The line under the caption says where it went. A name already used asks
+whether to replace it or keep both.</dd>
+<dt>Figures saved in this project</dt><dd>Every saved figure, newest first. Double-click to open its
+folder; <span class="ui">Add to the report</span> puts it in stage 7 with its caption.</dd>
+<dt>Save elsewhere&hellip; &middot; Copy to clipboard &middot; Pop out</dt><dd>Any folder; straight
+into Word or PowerPoint; or a figure window of its own at the export size for touches by hand.</dd>
+</dl>
+
+<h2>6 More: every figure property</h2>
+<figure class="shot"><img src="images/figures_more.png" alt="More tab"></figure>
+<p>For anything the other tabs do not cover: choose a part (axes, lines, error bars, fills, text,
+legend, colour bar, title, x/y label, x/y axis, layout, figure); the list shows every property it
+has with its current value. Double-click one to add it to the table, then change the value
+(<code>0.5</code>, <code>[1, 0, 0]</code>, <code>'none'</code>, <code>True</code>). Applied after
+everything else.</p>
+
+<h2>Your own script</h2>
+<figure class="shot"><img src="images/figures_script.png" alt="Script"></figure>
+<p>Write Python code that draws into <code>ax</code> (a matplotlib axes), or <code>a = panels(2, 1)</code>
+for a grid of axes; <code>np</code> (NumPy) and <code>pd</code> (pandas) are there too. The data,
+listed under the editor with what each holds:</p>
+<table>
+<tr><th>Name</th><th>Holds</th></tr>
+<tr><td><code>S</code></td><td>the spectra (a SpectrumSet): <code>S.get(k).x</code>, <code>S.get(k).y</code>,
+<code>S.n_spectra</code>, and each spectrum's variables in <code>S.meta</code></td></tr>
+<tr><td><code>Raw</code></td><td>the spectra as loaded, before any correction</td></tr>
+<tr><td><code>K</code></td><td>the peak table of 4 Peaks: every peak's position, width, height and area
+in every spectrum, with errors and the variables</td></tr>
+<tr><td><code>F</code></td><td>the fits of the whole series</td></tr>
+<tr><td><code>R</code></td><td>the fit on screen in 3 Fit: its data, fit, components and residual</td></tr>
+<tr><td><code>P</code></td><td>the physics fit of 5 Physics</td></tr>
+<tr><td><code>T</code></td><td>the table behind the Physics plot</td></tr>
+</table>
+<p><span class="ui">Run</span> draws it; <span class="ui">Example</span> puts the example back;
+<span class="ui">Copy names</span> copies the list. Your style and labels are applied after it runs.</p>
+<p class="see">See also: <a data-page="report">7 Report</a> &middot;
+<a data-page="scripting">Using RamanSuite from Python</a></p>

@@ -1,0 +1,37 @@
+/* Magazine: a feature article. A coloured title band, a large lead
+   paragraph, sans-serif headings with an accent rule, and a drop cap. */
+
+:root { --accent: #1f5fbf; --accent-soft: #e8f0fc; }
+body { font-family: "Georgia", "Cambria", serif; font-size: 10pt; line-height: 1.45; }
+.sheet { padding-top: 0; }
+.front { margin: 0 -17mm 7mm; padding: 14mm 17mm 7mm; background: linear-gradient(135deg, #0f2b57, #1f5fbf);
+  color: #fff; }
+.front h1.title { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 26pt;
+  font-weight: 800; letter-spacing: -.01em; }
+.front .authors { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; color: #fff; }
+.front .affil, .front .date { color: #d6e2f7; font-family: "Segoe UI", Arial, sans-serif; }
+.front .abstract { font-size: 11.5pt; line-height: 1.5; font-style: italic; color: #f2f6fd;
+  border-left: 3px solid #8fb5ff; padding-left: 4mm; margin-top: 3mm; text-align: left; }
+.front .abstract .label { display: none; }
+.front .keywords { color: #cfdcf3; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.5pt;
+  text-transform: uppercase; letter-spacing: .06em; }
+
+.body h2 { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; font-size: 13pt; font-weight: 700;
+  color: var(--accent); margin: 5mm 0 2mm; padding-bottom: 1mm; border-bottom: 2px solid var(--accent); }
+.body h3 { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; font-weight: 700; color: #233;
+  margin: 3mm 0 1.5mm; }
+.body h2 .no, .body h3 .no { display: none; }
+.body > p:first-of-type::first-letter, .body h2 + p::first-letter {
+  float: left; font-family: "Segoe UI", Arial, sans-serif; font-size: 30pt; line-height: .9;
+  font-weight: 800; color: var(--accent); padding: 1mm 1.5mm 0 0; }
+.body p + p { text-indent: 0; margin-top: 1.5mm; }
+figcaption, .tcap { font-family: "Segoe UI", Arial, sans-serif; font-size: 8pt; color: #333;
+  background: var(--accent-soft); padding: 1.5mm 2mm; border-radius: 2px; }
+figcaption .lab, .tcap .lab { color: var(--accent); text-transform: uppercase; letter-spacing: .05em; }
+table.data thead th { background: var(--accent); color: #fff; border: none; }
+table.data tbody tr:nth-child(even) td { background: #f3f6fb; }
+@media print {
+  .front { margin: 0 0 7mm; padding: 9mm 10mm 7mm; border-radius: 3px;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table.data thead th, figcaption, .tcap { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

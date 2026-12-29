@@ -1,0 +1,103 @@
+{
+  "Name": "two modes",
+  "nTerms": 3,
+  "Terms": [
+    {
+      "Label": "p1",
+      "Component": "lorentzian"
+    },
+    {
+      "Label": "p2",
+      "Component": "voigt"
+    },
+    {
+      "Label": "bg",
+      "Component": "tail"
+    }
+  ],
+  "Parameters": [
+    {
+      "Name": "p1.xc",
+      "Value": 199,
+      "Lower": 190,
+      "Upper": 210,
+      "Fixed": false,
+      "Tie": ""
+    },
+    {
+      "Name": "p1.A",
+      "Value": 800,
+      "Lower": 0,
+      "Upper": null,
+      "Fixed": false,
+      "Tie": ""
+    },
+    {
+      "Name": "p1.w",
+      "Value": 8,
+      "Lower": 1,
+      "Upper": 30,
+      "Fixed": false,
+      "Tie": ""
+    },
+    {
+      "Name": "p2.xc",
+      "Value": 329,
+      "Lower": 315,
+      "Upper": 345,
+      "Fixed": false,
+      "Tie": ""
+    },
+    {
+      "Name": "p2.A",
+      "Value": 4000,
+      "Lower": 0,
+      "Upper": null,
+      "Fixed": false,
+      "Tie": ""
+    },
+    {
+      "Name": "p2.wG",
+      "Value": 2,
+      "Lower": 0.01,
+      "Upper": 500,
+      "Fixed": true,
+      "Tie": ""
+    },
+    {
+      "Name": "p2.wL",
+      "Value": 10,
+      "Lower": 0.01,
+      "Upper": 500,
+      "Fixed": false,
+      "Tie": ""
+    },
+    {
+      "Name": "bg.A",
+      "Value": 50,
+      "Lower": 0,
+      "Upper": 10000,
+      "Fixed": false,
+      "Tie": ""
+    },
+    {
+      "Name": "bg.tau",
+      "Value": 200,
+      "Lower": 1,
+      "Upper": 10000,
+      "Fixed": false,
+      "Tie": ""
+    },
+    {
+      "Name": "bg.c0",
+      "Value": 30,
+      "Lower": null,
+      "Upper": null,
+      "Fixed": false,
+      "Tie": ""
+    }
+  ],
+  "SavedAt": "2026-11-23 11:35:19",
+  "Tool": "RamanSuite",
+  "Section": "fit"
+}

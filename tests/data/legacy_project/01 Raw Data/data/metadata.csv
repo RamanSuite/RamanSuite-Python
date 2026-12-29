@@ -1,0 +1,5 @@
+Name,Source,Temperature,Laser,Polarization,SavedAs
+TFO_11K,C:\data\TFO_11K.txt,11,633,HV,TFO_11K
+TFO_80K,C:\data\TFO_80K.txt,80,633,HV,TFO_80K
+TFO_160K,C:\data\TFO_160K.txt,160,633,HV,TFO_160K
+TFO_300K,C:\data\TFO_300K.txt,300,633,HV,TFO_300K

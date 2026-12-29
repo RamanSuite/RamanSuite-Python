@@ -1,0 +1,72 @@
+<h1>1&nbsp; Data</h1>
+<p>Reads a folder of spectra, works out what each was measured at, and shows them. Everything
+after this stage starts from what is loaded here.</p>
+<figure class="shot"><img src="images/stage_data.png" alt="Data stage"><figcaption>Ten
+spectra read from a folder; the temperature of each comes from its file name.</figcaption></figure>
+
+<h2>Reading the folder</h2>
+<dl class="ctl">
+<dt>Folder &middot; Browse</dt><dd>The folder of spectra.</dd>
+<dt>Pattern</dt><dd>Which files: <code>*.txt</code>, <code>TFO_*.dat</code>, <code>*.csv</code>&hellip;</dd>
+<dt>Recursive</dt><dd>Also read the sub-folders.</dd>
+<dt>Sort by</dt><dd>Order the series by a variable (Temperature, Field&hellip;) rather than by name.</dd>
+<dt>Regrid</dt><dd>Put every spectrum on one common Raman-shift grid. Needed only when the files
+have different grids; most series share one.</dd>
+<dt>Scan folder</dt><dd>Reads every matching file. Text and CSV with any separator, header or
+decimal comma are recognised automatically; several instrument formats are read natively, and a
+reader for your own instrument can be added (<a data-page="extending">Extending RamanSuite</a>).</dd>
+</dl>
+
+<h2>The spectra table</h2>
+<p>One row per file: <b>Include</b>, <b>Name</b>, the variables read from the name
+(Temperature, Field, Pressure, Doping&hellip;), and the source file. Every cell can be edited: if
+a file is called <code>11_6K</code> and should read 11.6, type 11.6.</p>
+<ul>
+<li><b>Include</b> unticked leaves that spectrum out of everything that follows.
+<span class="ui">Tick all</span> / <span class="ui">Untick all</span>.</li>
+<li><b>Load report</b> (below the table) says, for each file, whether it was read, how many
+points it has, and which variables were found.</li>
+<li><span class="ui">Metadata rules&hellip;</span> sets how variables are read from file names;
+see <a data-page="variables">File names and variables</a>.</li>
+</ul>
+
+<h2>Measurement conditions</h2>
+<p><span class="ui">Measurement conditions&hellip;</span> records what was the same for every
+spectrum and is nowhere in the data: sample, instrument, laser wavelength and power, grating,
+objective, slit, acquisition time, accumulations, cryostat, filter, polarisation, geometry,
+detector temperature, operator, date, notes, and any field you add.</p>
+<figure class="shot"><img src="images/conditions.png" alt="Measurement conditions"></figure>
+<ul>
+<li>Asked for as soon as a folder is loaded, while anything the report needs is still empty.
+The <b>Sample</b> name titles the plots; the <b>Instrument resolution</b> (the spectrometer's
+Gaussian FWHM, cm<sup>&minus;1</sup>) is given to every Voigt peak in the Fit stage.</li>
+<li>The fields <i>needed for the report</i> are listed first and highlighted while empty; the
+report's Experimental section is written from them, and <b>Write the draft</b> asks for them
+before it starts. Type <i>none</i> where a field does not apply.</li>
+<li>The button says how many are still to fill: <i>Measurement conditions (3 to fill)</i>.</li>
+<li>Saved at the project's root as <span class="file">measurement conditions.csv</span>.</li>
+</ul>
+
+<h2>The plot</h2>
+<dl class="ctl">
+<dt>Show</dt><dd><i>ticked only</i> or <i>all</i> spectra.</dd>
+<dt>Colour by</dt><dd>Colour each spectrum by its value of a variable, with a colour bar: 11&nbsp;K
+and 12&nbsp;K are neighbours on the scale, 300&nbsp;K is at the far end. A variable that is the same
+for every spectrum gives them one colour. <i>Pressure</i>, <i>Magnetic field</i>, <i>Electric
+field</i>, <i>Doping</i> or <i>Your own variable&hellip;</i> asks for each spectrum's value first
+(read from the file names, or typed), then colours by it.</dd>
+<dt>Offset</dt><dd>Lift each spectrum above the last, by this amount, to see them apart.
+<span class="ui">Save offset</span> writes the stacked spectra to <i>01 Raw Data/data offset</i>.</dd>
+<dt>Normalise</dt><dd><i>none</i>, <i>max</i> (each divided by its own maximum) or
+<i>background level</i>: each divided by its mean over a featureless range, chosen with
+<span class="ui">Range&hellip;</span> (which says where the data run from and to) or picked on the
+plot: press <span class="ui">Pick</span> and drag across a stretch with no peaks. Until a range is
+chosen the spectra are drawn as measured; the range in use is shaded. <span class="ui">Save
+normalised</span> writes them to <i>01 Raw Data/normalized</i>.</dd>
+<dt>Save all</dt><dd>Writes the data and every variant the controls describe.</dd>
+</dl>
+<div class="saves"><b>Leaves behind:</b> <i>01 Raw Data/data</i> (one text file per spectrum, named
+by its variable: 11K.txt&hellip;), its <span class="file">metadata.csv</span>, the variants above,
+and the measurement conditions.</div>
+<p class="see">See also: <a data-page="cleaning">Data cleaning</a> &middot;
+<a data-page="variables">File names and variables</a> &middot; <a data-page="correct">2 Correct</a></p>

@@ -1,0 +1,11 @@
+/* Thesis chapter: one wide column, generous spacing, numbered headings on
+   the left, as a chapter of a dissertation. */
+
+body { font-family: "Cambria", "Times New Roman", serif; font-size: 11pt; line-height: 1.55; }
+.front { border-bottom: 1px solid #000; padding-bottom: 5mm; }
+.front h1.title { font-size: 22pt; font-weight: normal; }
+.body h2 { font-size: 14pt; font-weight: bold; margin: 7mm 0 3mm; }
+.body h3 { font-size: 12pt; font-weight: bold; margin: 5mm 0 2mm; }
+.body h2 .no::after, .body h3 .no::after { content: "\2003"; }
+.body p + p { text-indent: 1.5em; }
+.body h2 .no:empty::after, .body h3 .no:empty::after { content: none; }

@@ -1,0 +1,182 @@
+[
+  {
+    "Var": "Temperature",
+    "Pattern": "(?<![\\d.])(\\d{1,3}(?:_\\d|p\\d{1,3}))\\s*[kK](?![a-zA-Z])",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "K",
+    "Enabled": true
+  },
+  {
+    "Var": "Temperature",
+    "Pattern": "(\\d+(?:\\.\\d+)?)\\s*[kK](?![a-zA-Z])",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "K",
+    "Enabled": true
+  },
+  {
+    "Var": "Temperature",
+    "Pattern": "[Tt][_=\\-]?(\\d+(?:\\.\\d+)?)(?!\\d|\\.\\d)",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "K",
+    "Enabled": true
+  },
+  {
+    "Var": "Laser",
+    "Pattern": "(\\d{3,4})\\s*nm",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "nm",
+    "Enabled": true
+  },
+  {
+    "Var": "Grating",
+    "Pattern": "[_\\- ](\\d{3,4})(?:[_\\- ]|gr)",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "lines/mm",
+    "Enabled": false
+  },
+  {
+    "Var": "Exposure",
+    "Pattern": "(\\d+(?:\\.\\d+)?)\\s*s(?![a-zA-Z])",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "s",
+    "Enabled": true
+  },
+  {
+    "Var": "Accumulations",
+    "Pattern": "(\\d+)\\s*(?:acc|accum)",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "",
+    "Enabled": true
+  },
+  {
+    "Var": "NDFilter",
+    "Pattern": "(\\d+(?:\\.\\d+)?)[_\\- ]*Filter",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "",
+    "Enabled": true
+  },
+  {
+    "Var": "Power",
+    "Pattern": "(\\d+(?:\\.\\d+)?)\\s*mW",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "mW",
+    "Enabled": true
+  },
+  {
+    "Var": "Objective",
+    "Pattern": "(\\d+)\\s*[xX](?![a-zA-Z])",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "",
+    "Enabled": false
+  },
+  {
+    "Var": "Pressure",
+    "Pattern": "(\\d+(?:\\.\\d+)?)\\s*GPa",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "GPa",
+    "Enabled": true
+  },
+  {
+    "Var": "Field",
+    "Pattern": "(\\d+(?:\\.\\d+)?)\\s*(?:Tesla|[T](?![a-zA-Z]))",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "T",
+    "Enabled": false
+  },
+  {
+    "Var": "EField",
+    "Pattern": "(-?\\d+(?:\\.\\d+)?)\\s*kV/?cm",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "kV/cm",
+    "Enabled": true
+  },
+  {
+    "Var": "Doping",
+    "Pattern": "(\\d+(?:\\.\\d+)?)\\s*%",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "%",
+    "Enabled": true
+  },
+  {
+    "Var": "Time",
+    "Pattern": "(\\d+(?:\\.\\d+)?)\\s*(?:min|minutes?)",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "@(v)v*60",
+    "Unit": "min",
+    "Enabled": true
+  },
+  {
+    "Var": "X",
+    "Pattern": "[_\\- ][xX][=_\\-]?(-?\\d+(?:\\.\\d+)?)",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "um",
+    "Enabled": true
+  },
+  {
+    "Var": "Y",
+    "Pattern": "[_\\- ][yY][=_\\-]?(-?\\d+(?:\\.\\d+)?)",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "um",
+    "Enabled": true
+  },
+  {
+    "Var": "Z",
+    "Pattern": "[_\\- ][zZ][=_\\-]?(-?\\d+(?:\\.\\d+)?)",
+    "Source": "name",
+    "Type": "double",
+    "Transform": "",
+    "Unit": "um",
+    "Enabled": true
+  },
+  {
+    "Var": "Polarization",
+    "Pattern": "(HH|HV|VH|VV|XX|XY|ZZ)",
+    "Source": "name",
+    "Type": "string",
+    "Transform": "",
+    "Unit": "",
+    "Enabled": true
+  },
+  {
+    "Var": "Sample",
+    "Pattern": "^([A-Za-z][A-Za-z0-9]*)[_\\- ]",
+    "Source": "name",
+    "Type": "string",
+    "Transform": "",
+    "Unit": "",
+    "Enabled": true
+  }
+]

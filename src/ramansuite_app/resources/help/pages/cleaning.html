@@ -1,0 +1,39 @@
+<h1>Data cleaning</h1>
+<p class="note">The <b>Data cleaning</b> menu is hidden from the menu bar in this version. The page
+below describes it as it will be when it returns.</p>
+<p>The <b>Data cleaning</b> menu repairs the spectra as loaded in stage 1, before any correction:
+a spike or a dead pixel is in the measurement itself.</p>
+<ul>
+<li>Every step can be undone: <b>Data cleaning &rsaquo; Undo the last cleaning</b> (the last ten
+steps are kept), or <span class="ui">Undo</span> in the window.</li>
+<li>Every step is recorded in the data's history: <b>Data cleaning &rsaquo; What was done to the
+data&hellip;</b></li>
+<li>The cleaned spectra are written to <i>01 Raw Data/data</i>; the files you loaded from are
+not touched.</li>
+<li>If corrections were already applied in 2 Correct, apply them again to carry the cleaning
+through; the status bar reminds you.</li>
+</ul>
+
+<h2>Delete points</h2>
+<ol>
+<li>Choose the spectra on the left (Ctrl+click for several; they are drawn on the right).</li>
+<li>Set the range: <span class="ui">Pick on the plot</span> and click its two ends, or type
+<b>From</b> and <b>To</b>. The points inside turn red and are counted.</li>
+<li>Choose what to do:
+<ul><li><b>Bridge them with a straight line</b> (in the spectra chosen): the usual repair
+for a spike or a dead pixel; the spectrum keeps its grid.</li>
+<li><b>Cut these Raman shifts from every spectrum</b>, e.g. a laser line or a band from the
+cryostat window. Asks first.</li></ul></li>
+<li><span class="ui">Apply</span>.</li>
+</ol>
+
+<h2>Remove cosmic rays</h2>
+<p>Finds and repairs cosmic-ray spikes: narrow features (at most <b>Widest spike</b> points wide)
+standing <b>Threshold</b> &times; &sigma; above the spectrum. <i>The detection method is still to be
+written</i>; until then, bridge a spike with Delete points.</p>
+
+<h2>Stitch spectra</h2>
+<p>Joins spectra of one condition taken in different, overlapping spectral windows into one,
+matching them in the overlap (scale to match, average, or keep the first). <i>Still to be
+written.</i></p>
+<p class="see">See also: <a data-page="data">1 Data</a> &middot; <a data-page="correct">2 Correct</a></p>

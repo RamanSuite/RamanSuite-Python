@@ -1,0 +1,77 @@
+<h1>5&nbsp; Physics</h1>
+<p>Fits a physical model to how the spectra change. Three tabs: the anharmonic decay of a phonon
+(<b>Klemens</b>), the integrated intensity of any band (<b>Spectral weight</b>), and any model
+on any table the suite has made (<b>Your analysis</b>).</p>
+
+<h2>Klemens: anharmonic phonon decay</h2>
+<figure class="shot"><img src="images/stage_physics.png" alt="Klemens fit"><figcaption>A phonon's
+shift fitted with three-phonon decay and with three- plus four-phonon decay; the verdict box
+says whether the extra term is justified.</figcaption></figure>
+<dl class="ctl">
+<dt>Peak &middot; quantity</dt><dd>Which peak, and <i>Centre</i> (the shift) or <i>FWHM</i> (the width).</dd>
+<dt>Phonon decay</dt><dd><i>3-phonon</i> (Klemens: an optical phonon decays into two acoustic
+phonons of opposite momenta), <i>3 + 4-phonon</i> (Balkanski: also into three), or <i>both,
+compared</i>.</dd>
+<dt>Temperature &middot; Full range</dt><dd>The range fitted.</dd>
+<dt>Weights</dt><dd><i>errors</i>: each point weighted by its error bar; <i>none</i>.</dd>
+<dt>extrapolate</dt><dd>Continue the curve, dotted, beyond the fitted range (e.g. to T = 0).</dd>
+<dt>from the shift fit</dt><dd>For the width: &omega;<sub>0</sub> taken from a shift fit of the same
+peak, since the width model needs the bare frequency.</dd>
+</dl>
+<div class="formula">&omega;(T) = &omega;<sub>0</sub> &minus; C [1 + 2n(&omega;<sub>0</sub>/2)]
+&minus; D [1 + 3n(&omega;<sub>0</sub>/3) + 3n&sup2;(&omega;<sub>0</sub>/3)]<br>
+&Gamma;(T) = &Gamma;<sub>0</sub> + A [1 + 2n(&omega;<sub>0</sub>/2)] + B [1 + 3n(&omega;<sub>0</sub>/3)
++ 3n&sup2;(&omega;<sub>0</sub>/3)],&nbsp;&nbsp; n(&omega;) = 1/(e<sup>&#8463;&omega;/k<sub>B</sub>T</sup> &minus; 1)</div>
+<p>The result gives every parameter with its standard error, R&sup2;, RMSE and AIC. With
+<i>both</i>, the box under them compares the two by AIC: the four-phonon term is kept only when
+the data ask for it. Deviations from the fitted curve at low temperature are where spin-phonon
+coupling or a structural change shows. See <a data-page="models">Physics models</a>.</p>
+
+<h2>Spectral weight: the area of a band</h2>
+<figure class="shot"><img src="images/physics_weight.png" alt="Spectral weight"></figure>
+<ol>
+<li>Choose the <b>Spectra</b> to integrate (Bose-corrected is usually right) or
+<span class="ui">Folder&hellip;</span> for any folder.</li>
+<li><b>Against</b>: the variable on the x axis.</li>
+<li><span class="ui">Add</span> one <b>region</b> per band: <b>Use</b>, a <b>Name</b>, <b>From</b>
+and <b>To</b> in cm<sup>&minus;1</sup>, and the <b>Baseline</b> subtracted under it. Any number of
+regions.</li>
+<li><b>Point error</b>: the fractional intensity error assumed per point (0.01 = 1%), from which
+each area's error follows.</li>
+<li><b>Integrate</b> <i>each spectrum as it is</i>, or <i>each spectrum &minus; the spectrum at the
+reference</i> (e.g. I(&omega;,T) &minus; I(&omega;,300 K)) to follow a change rather than a total.</li>
+<li><b>Plot</b> the <i>Area</i>, <i>|A &minus; A(ref)|</i> or the <i>change from the reference (%)</i>;
+<i>plot each &divide; its max</i> puts regions of different size on one scale.</li>
+<li><span class="ui">Integrate</span>; then choose a <b>Model</b> (a power law, <i>powerLawT</i>,
+or any other, or <span class="ui">New model&hellip;</span>) and the range to <b>Fit over</b>;
+<span class="ui">Fit every region</span> and <span class="ui">Save every region</span>, each into
+its own folder.</li>
+</ol>
+<p>Areas are integrated by the trapezoidal rule, with their errors.
+<span class="ui">Compare with file&hellip;</span> reads a bulk measurement (susceptibility,
+resistivity, heat capacity&hellip;) and plots it on a second axis against the Raman weight.</p>
+
+<h2>Your analysis: any model, any table</h2>
+<figure class="shot"><img src="images/physics_analysis.png" alt="Your analysis"></figure>
+<ul>
+<li><b>Data</b>: every table the suite has made (peak parameters, spectral weights, fit
+quality, the variables) or a file you load. <span class="ui">View table</span> shows it.</li>
+<li><b>Peak</b> (for peak parameters) and <b>relative to</b>, as in 4 Peaks; then <b>x</b>,
+<b>y</b> and <b>error bars</b>: any columns.</li>
+<li><b>New column</b>: <code>ratio = Area / Height</code> (any expression of the columns,
+row by row, with the usual functions such as <code>sqrt</code>, <code>exp</code>, <code>log</code>),
+and <span class="ui">Add</span>.</li>
+<li><b>Model</b>: any built-in trend (Klemens, Balkanski, Landau order parameter, power law,
+exponential, linear, constant) or <span class="ui">New model&hellip;</span> written by you.</li>
+<li><span class="ui">Fit</span>, then <span class="ui">Correlations</span>: above about 0.95, two
+parameters are close to one combination, and the data determine fewer numbers than the model has.</li>
+</ul>
+
+<h2>The result, on every tab</h2>
+<p>A typeset report of the fit under the plot: each parameter with its error and unit, the
+goodness of fit, and any parameter resting on a bound. <span class="ui">Copy</span>,
+<span class="ui">Export&hellip;</span>, <span class="ui">Save</span>.</p>
+<div class="saves"><b>Leaves behind:</b> <i>04 Physics</i>: anharmonic, spectral weight (a folder per
+region), external, your analysis: the points, the fitted curve, the parameters with errors.</div>
+<p class="see">In depth: <a data-page="models">Physics models</a> &middot;
+<a data-page="fitting">Fitting: errors and good practice</a></p>

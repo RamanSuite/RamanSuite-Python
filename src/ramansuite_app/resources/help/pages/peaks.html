@@ -1,0 +1,43 @@
+<h1>4&nbsp; Peaks</h1>
+<p>Turns the accepted fits into one row per peak per spectrum, and follows each peak across the
+series: how its position, width and strength change with temperature, field, pressure, doping or
+any variable of yours.</p>
+<figure class="shot"><img src="images/stage_peaks.png" alt="Peaks stage"><figcaption>A phonon's Raman shift against temperature, with error bars from the fits.</figcaption></figure>
+
+<h2>Where the numbers come from</h2>
+<p>The fits accepted with <b>Final save</b> in 3 Fit. After fitting again, press
+<span class="ui">Reload final fits</span>. The line under it says how many spectra and peaks were
+read.</p>
+
+<h2>What to plot</h2>
+<dl class="ctl">
+<dt>Peaks</dt><dd>One peak, or several on the same axes (Ctrl+click), by the names given in 3 Fit.</dd>
+<dt>Plot</dt><dd>
+<b>Raman shift (centre)</b>: softening or hardening;
+<b>FWHM</b>: the linewidth, i.e. the phonon's damping;
+<b>Height</b>; <b>Integrated area</b>: the intensity;
+<b>Relative intensity</b>: the peak's height &divide; the strongest peak's height in the same
+spectrum (the strongest reads 1);
+<b>Share of the spectrum</b>; <b>R&sup2;</b> of each fit.</dd>
+<dt>relative to</dt><dd>Divide whatever is plotted by the same quantity of <i>the strongest peak
+in each spectrum</i>, or of <i>a peak you choose</i>, e.g. the area of peak 2 &divide; the
+area of peak 1, spectrum by spectrum, both errors propagated.</dd>
+<dt>against</dt><dd>Temperature, magnetic field, electric field, pressure, doping or your own
+variable. One marked <i>not set</i> has no values yet: pick it and you are asked for them
+(<a data-page="variables">File names and variables</a>).</dd>
+<dt>error bars &middot; join the points</dt><dd>Show the standard errors; draw a line through the
+points.</dd>
+</dl>
+
+<h2>The table</h2>
+<p>The numbers on the plot, one row per point, with their errors. Untick <b>Use</b> to leave a
+point out of the plot, the export and the physics fit; the point stays visible, hollow and grey,
+so nothing disappears silently.</p>
+<dl class="ctl">
+<dt>Copy</dt><dd>The table to the clipboard, tab-separated, for Origin or Excel.</dd>
+<dt>Export&hellip;</dt><dd>Every peak's parameters as CSV, and one file per peak.</dd>
+</dl>
+<div class="saves"><b>Leaves behind:</b> <i>03 Fitting/peaks</i>: every parameter of every peak in
+every spectrum, with errors, and a quality report of the flagged points.</div>
+<p class="see">Next: <a data-page="physics">5 Physics</a> fits these trends. See also
+<a data-page="figures">6 Figures</a> to draw them for publication.</p>

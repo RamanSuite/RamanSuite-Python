@@ -1,0 +1,53 @@
+body { font-family: Georgia, 'Times New Roman', serif; font-size: 15px; line-height: 1.5;
+       color: #1d2330; margin: 18px 0 40px 22px; overflow-wrap: break-word;
+       max-width: calc(100vw - 70px); box-sizing: border-box; }
+html { overflow-y: auto; }
+img { max-width: 100%; height: auto; }
+table { max-width: 100%; }
+h1 { font-size: 30px; font-style: italic; margin: 6px 0 10px 0; color: #111827; }
+h2 { font-size: 19px; margin: 22px 0 6px 0; color: #24406a; border-bottom: 1px solid #dbe3ee;
+     padding-bottom: 2px; }
+h3 { font-size: 16px; margin: 16px 0 4px 0; color: #24406a; }
+.tagline { font-size: 19px; font-weight: bold; font-style: italic; color: #1f2937; }
+.muted { color: #6b7280; }
+p, li { margin: 4px 0 8px 0; }
+ul, ol { padding-left: 22px; }
+code, .file { font-family: Consolas, 'Courier New', monospace; font-size: 13.5px;
+              background: #f2f4f8; padding: 1px 4px; border-radius: 3px; }
+.ui { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 600; font-size: 13.5px;
+      background: #eef3fb; border: 1px solid #cfdcf0; border-radius: 3px; padding: 0 5px; }
+.formula { font-family: 'Cambria Math', Cambria, Georgia, serif; font-size: 17px;
+           background: #f7f9fc; border-left: 3px solid #4a76b6; padding: 8px 12px; margin: 8px 0; }
+.note { background: #fff8e6; border-left: 3px solid #e0a020; padding: 6px 10px; margin: 10px 0; }
+.tip { background: #eef7ee; border-left: 3px solid #3e9a52; padding: 6px 10px; margin: 10px 0; }
+table { border-collapse: collapse; margin: 8px 0; }
+td, th { border-bottom: 1px solid #e3e8ef; padding: 4px 12px 4px 0; text-align: left;
+         vertical-align: top; }
+th { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; color: #4b5563; }
+a, a[data-page] { color: #2459a8; text-decoration: none; cursor: pointer; }
+a:hover { text-decoration: underline; }
+.tree { font-family: Consolas, monospace; font-size: 13.5px; line-height: 1.45;
+        background: #f7f9fc; padding: 8px 12px; white-space: pre; }
+.ref { margin: 6px 0; padding-left: 22px; text-indent: -22px; }
+/* pictures, feature cards and step lists */
+figure.shot { margin: 12px 0 16px; }
+figure.shot img { max-width: 100%; border: 1px solid #d5dbe5; border-radius: 4px;
+                  box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+figure.shot figcaption { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12.5px;
+                         color: #5b6472; margin-top: 4px; }
+.cards { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 14px; }
+.card { flex: 1 1 230px; background: #f7f9fc; border: 1px solid #dfe6f0; border-radius: 6px;
+        padding: 8px 12px; }
+.card h4 { margin: 2px 0 4px; font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+           font-size: 14px; color: #1f4f96; }
+.card p { margin: 0; font-size: 14px; }
+.flow { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13.5px; margin: 10px 0;
+        display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.flow span { background: #24406a; color: #fff; border-radius: 4px; padding: 3px 9px; }
+.flow i { color: #8892a3; font-style: normal; }
+dl.ctl dt { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-weight: 600; font-size: 13.5px;
+            color: #1f2937; margin-top: 8px; }
+dl.ctl dd { margin: 2px 0 6px 18px; }
+.saves { background: #f3f6fa; border-left: 3px solid #7a8aa3; padding: 6px 10px; margin: 12px 0;
+         font-size: 14px; }
+.see { font-size: 13.5px; color: #4b5563; margin-top: 18px; border-top: 1px solid #e3e8ef; padding-top: 6px; }

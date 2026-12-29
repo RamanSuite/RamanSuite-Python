@@ -1,0 +1,24 @@
+<h1>Hardware and speed</h1>
+<p><b>Edit &rsaquo; Hardware and speed&hellip;</b> or <span class="ui">&#9881; Hardware &amp; speed</span> on
+the rail: how hard RamanSuite drives this computer. It works on a small laptop and uses every core
+of a workstation; the settings follow you between machines and survive reinstalling.</p>
+<figure class="shot"><img src="images/hardware.png" alt="Hardware and speed"></figure>
+<dl class="ctl">
+<dt>This machine</dt><dd>System, processor (cores and threads), memory; <span class="ui">Check GPU</span>
+looks for a graphics card that can compute.</dd>
+<dt>Preset</dt><dd><i>Auto</i> (chosen from the hardware), <i>Low-spec</i> (2 cores or less than 4 GB:
+no worker pool, light plots), <i>Balanced</i>, <i>High-end</i> (all fast cores, a worker pool,
+full-detail plots). <span class="ui">Use recommended</span> picks the right one.</dd>
+<dt>Maths threads</dt><dd>How many cores every calculation may use; <i>automatic</i> uses the fast ones.</dd>
+<dt>Worker pool</dt><dd><i>Threads</i> (starts in a second or two), <i>Processes</i> (about 30 s,
+more memory) or <i>Off</i>, and how many workers. Used for fitting 16 or more independent
+spectra, restarts of 8 or more, and corrections of 200 or more spectra. Started only when first
+needed, never at launch.</dd>
+<dt>GPU</dt><dd><i>Off</i>, <i>Auto (large data sets only)</i> or <i>Always</i>. Pays only for large
+sets (maps, long series), e.g. the Bose correction of thousands of spectra.</dd>
+<dt>Plot detail</dt><dd>All points (sharpest), or lines thinned for drawing on a slow machine; each
+peak's top is always kept, and the data are never thinned.</dd>
+<dt>Hidden tabs redraw only when opened</dt><dd>A stage you are not looking at catches up when you
+open it, which keeps loading and switching fast.</dd>
+</dl>
+<div class="note">All the computing is done on the processor; the graphics card is only used to draw. Fits of a whole series can share the work out over a pool of workers (Worker pool).</div>

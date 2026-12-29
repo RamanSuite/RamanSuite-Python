@@ -1,0 +1,58 @@
+[
+  { "title": "Welcome", "page": "welcome.html",
+    "keywords": ["about", "version", "features", "overview", "what it can do"] },
+  { "title": "Getting started", "children": [
+      { "title": "Installing and starting", "page": "start.html",
+        "keywords": ["install", "installer", "add-on", "runtime", "window", "rail", "status bar", "menu"] },
+      { "title": "Your first analysis", "page": "tour.html",
+        "keywords": ["tutorial", "walkthrough", "quick start", "first", "steps"] },
+      { "title": "Projects and files", "page": "projects.html",
+        "keywords": ["project", "folder", "save", "session", "open", "tree", "archive", "files"] }
+  ]},
+  { "title": "Step by step", "children": [
+      { "title": "1  Data", "page": "data.html",
+        "keywords": ["load", "scan", "pattern", "normalise", "offset", "conditions", "regrid"] },
+      { "title": "2  Correct", "page": "correct.html",
+        "keywords": ["dark", "calibration", "silicon", "filter", "white light", "Bose", "provenance"] },
+      { "title": "3  Fit", "page": "fit.html",
+        "keywords": ["model", "peak", "background", "auto-model", "final save", "fit all", "bounds",
+                     "tie", "fix", "snapshots", "undock", "weights", "restarts", "seed"] },
+      { "title": "4  Peaks", "page": "peaks.html",
+        "keywords": ["centre", "FWHM", "against", "copy", "relative intensity", "area"] },
+      { "title": "5  Physics", "page": "physics.html",
+        "keywords": ["Klemens", "Balkanski", "spectral weight", "power law", "your analysis", "correlations"] },
+      { "title": "6  Figures", "page": "figures.html",
+        "keywords": ["figure", "export", "subplot", "stack", "colour map", "LaTeX", "script", "font",
+                     "style", "caption", "property"] },
+      { "title": "7  Report", "page": "report.html",
+        "keywords": ["report", "paper", "draft", "LaTeX", "PDF", "Overleaf", "magazine", "publish"] },
+      { "title": "Data cleaning", "page": "cleaning.html",
+        "keywords": ["cosmic", "spike", "stitch", "delete", "points", "bridge", "undo"] }
+  ]},
+  { "title": "In depth", "children": [
+      { "title": "Line shapes and backgrounds", "page": "shapes.html",
+        "keywords": ["Lorentzian", "Gaussian", "Voigt", "Fano", "DHO", "Drude", "MFL", "sloppyGauss"] },
+      { "title": "Fitting: errors and good practice", "page": "fitting.html",
+        "keywords": ["error", "confidence", "chi2", "AIC", "residual", "correlation", "standard error"] },
+      { "title": "Physics models", "page": "models.html",
+        "keywords": ["anharmonic", "order parameter", "Landau", "phonon decay", "spin-phonon"] },
+      { "title": "File names and variables", "page": "variables.html",
+        "keywords": ["temperature", "pressure", "magnetic field", "electric field", "doping",
+                     "metadata", "rules", "variable"] },
+      { "title": "Extending RamanSuite", "page": "extending.html",
+        "keywords": ["custom", "component", "plugin", "reader", "userlib", "new model"] },
+      { "title": "Using RamanSuite from Python", "page": "scripting.html",
+        "keywords": ["script", "command line", "API", "workspace", "batch"] }
+  ]},
+  { "title": "Settings", "children": [
+      { "title": "Hardware and speed", "page": "hardware.html",
+        "keywords": ["speed", "GPU", "parallel", "threads", "slow", "low-spec"] },
+      { "title": "Preferences and habits", "page": "prefs.html",
+        "keywords": ["preferences", "overwrite", "archive", "habits", "learned"] }
+  ]},
+  { "title": "Keyboard shortcuts", "page": "shortcuts.html", "keywords": ["keys", "F1", "F5", "mouse"] },
+  { "title": "Common problems", "page": "troubleshooting.html",
+    "keywords": ["problem", "slow", "bound", "missing", "error", "FAQ"] },
+  { "title": "Glossary", "page": "glossary.html", "keywords": ["terms", "definitions"] },
+  { "title": "References", "page": "bibliography.html", "keywords": ["papers", "citation", "books"] }
+]

@@ -1,0 +1,48 @@
+<h1>Extending RamanSuite</h1>
+<p>RamanSuite is built to grow with your work: new line shapes, new physics models and readers for
+new instruments are added without touching the program, and are offered everywhere at once.</p>
+
+<h2>Your own line shape or background</h2>
+<ol>
+<li>3 Fit &rsaquo; <span class="ui">New component&hellip;</span></li>
+<li>A <b>name</b>, its <b>kind</b> (peak, background, continuum, trend) and the formula
+<code>f(x) = &hellip;</code>. Every symbol other than <code>x</code> becomes a fitted parameter:
+<code>A*exp(-x/tau) + c0</code>.</li>
+<li>Give each parameter a start, a lower and an upper bound.</li>
+<li><span class="ui">Preview</span> draws it on the spectrum; <span class="ui">Add to library</span>
+keeps it.</li>
+</ol>
+<p>It is written as a small Python file into <span class="file">userlib</span>, in RamanSuite's
+settings folder (<span class="file">%APPDATA%\RamanSuite\userlib</span> on Windows), offered in every
+Peak / Background list and every project from then on, and can be given to a colleague: they drop
+the file into their own <span class="file">userlib</span>. A component of the same name as a
+built-in one replaces it.</p>
+
+<h2>Your own physics model</h2>
+<p><span class="ui">New model&hellip;</span> in 5 Physics (Spectral weight, Your analysis) works the
+same way, for a trend in temperature or any variable.</p>
+
+<h2>A reader for your instrument</h2>
+<p>Text and CSV are read automatically, whatever the separator, header or decimal mark. For a
+native format, put a file <span class="file">reader_myRig.m</span> in <span class="file">userlib</span>
+that says which extensions it claims, how to recognise the file and how to read it:</p>
+<pre class="tree">function r = reader_myRig()
+    r = struct(Name="myRig", Extensions=".dat", Priority=10, ...
+        CanRead=@(f) startsWith(string(fileread(f)), "MYRIG"), ...
+        Read=@readMyRig, Description="My spectrometer's export");
+end
+function s = readMyRig(file, varargin)
+    M = readmatrix(file, NumHeaderLines=12);
+    s = raman.Spectrum(M(:,1), M(:,2), Source=file);
+end</pre>
+<p>It is found at the next start and takes precedence over the text reader for its extensions.</p>
+
+<h2>The look of reports and the help</h2>
+<ul>
+<li>Report styles: <span class="file">resources/report/article.css</span>, <i>magazine.css</i>,
+<i>thesis.css</i>.</li>
+<li>This help: one HTML file per page in <span class="file">docs/help/pages</span>, listed in
+<span class="file">docs/help/contents.json</span>; its pictures are remade by
+<span class="file">tools/makeHelpImages.m</span>.</li>
+</ul>
+<p class="see">See also: <a data-page="scripting">Using RamanSuite from Python</a></p>

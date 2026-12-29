@@ -1,0 +1,41 @@
+<h1>Your first analysis</h1>
+<p>Ten steps from a folder of spectra to a fitted phonon, a figure and a draft paper. Take a
+temperature series of one sample; any other variable works the same way.</p>
+
+<ol>
+<li><b>Make a project.</b> File &rsaquo; New project&hellip; (Ctrl+N): an empty folder, named after
+the sample.</li>
+<li><b>Read the spectra.</b> In <b>1 Data</b>, <span class="ui">Browse</span> to the folder,
+set the <b>Pattern</b> (e.g. <code>*.txt</code>) and press <span class="ui">Scan folder</span>.
+The table lists every file with the temperature read from its name (<code>TFO_11K.txt</code>
+&rarr; 11). Correct any value by typing over it; untick a spectrum to leave it out.</li>
+<li><b>Say how it was measured.</b> <span class="ui">Measurement conditions&hellip;</span>:
+sample, instrument, laser, grating, objective, acquisition, cryostat. Done once per project.</li>
+<li><b>Clean, if needed.</b> A spike? <b>Data cleaning &rsaquo; Delete points&hellip;</b>, pick it,
+<i>Bridge</i>.</li>
+<li><b>Correct.</b> In <b>2 Correct</b>, tick what your measurement needs (dark, Si
+calibration, filter, normalisation, Bose), pick the reference files, and
+<span class="ui">Apply all ticked</span>. Check each step with <b>Show</b>.</li>
+<li><b>Build the model.</b> In <b>3 Fit</b>, choose the <b>Source</b> (usually the end of the
+correction chain), set the <b>Fit range</b>, and press <span class="ui">Auto-model</span>,
+or choose a <b>Peak</b> shape and <span class="ui">Add peak</span> for each phonon, and a
+<b>Background</b>.</li>
+<li><b>Fit one, then all.</b> <span class="ui">Fit spectrum</span> (F5): check R&sup2; and the
+residual. Then <span class="ui">Fit all</span> (Shift+F5): every spectrum, low to high
+temperature, each starting from the last. <span class="ui">Final save</span> accepts the set.</li>
+<li><b>Follow the phonons.</b> In <b>4 Peaks</b>, choose a peak and <i>Raman shift</i>,
+<i>FWHM</i>, <i>height</i>, <i>area</i> or <i>relative intensity</i> against temperature.</li>
+<li><b>Fit the physics.</b> In <b>5 Physics &rsaquo; Klemens</b>, pick the peak, <i>Centre</i>,
+<i>both, compared</i>, and <span class="ui">Fit</span>: &omega;<sub>0</sub>, the anharmonic
+constants with errors, and whether the four-phonon term is justified.</li>
+<li><b>Show and write it up.</b> In <b>6 Figures</b>, choose what to plot and how, style it,
+name it and <span class="ui">Save in the project</span>. In <b>7 Report</b>,
+<span class="ui">Write the draft</span>, fill the highlighted gaps, and
+<span class="ui">Publish</span>.</li>
+</ol>
+
+<div class="tip">Every stage writes its results into the project as it finishes; the rail's
+project tree shows where. You can stop after any step and continue later with File &rsaquo;
+Open project.</div>
+<p class="see">Next: <a data-page="data">1 Data</a> in full &middot;
+<a data-page="projects">Projects and files</a></p>

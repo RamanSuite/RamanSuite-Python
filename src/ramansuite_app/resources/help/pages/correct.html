@@ -1,0 +1,103 @@
+<h1>2&nbsp; Correct</h1>
+<p>The instrument corrections, in the order they belong, each on its own card with its own
+<b>Apply</b> and <b>Save</b>, and every step shown before and after. Use what your measurement
+needs and skip the rest.</p>
+<figure class="shot"><img src="images/stage_correct.png" alt="Correct stage"><figcaption>The
+cards on the left, the chain's input and output on the right.</figcaption></figure>
+
+<h2>How the chain works</h2>
+<ul>
+<li><b>Input</b> (top): what the chain starts from, usually <i>Raw, as loaded</i>.
+<span class="ui">Reload</span> reads it from disk again.</li>
+<li>Each card <b>reads</b> the step before it (or any other source you choose) and has a tick
+that puts it in the chain.</li>
+<li><span class="ui">Apply all ticked</span> runs every ticked step in order, each on the last
+one's output. A card's own <span class="ui">Apply</span> runs just that step.</li>
+<li><b>Show</b> (right) chooses which before/after is drawn: one step, or the whole chain from
+input to end.</li>
+<li><span class="ui">Save all</span> writes every step that has run; <span class="ui">Reset to
+raw</span> starts again; <span class="ui">Provenance</span> lists what was done, with every
+setting.</li>
+<li>Each spectrum is named for what has been done to it, in the files written and in the Fit
+stage's list: <i>11K_DarkSubtracted</i>, then <i>11K_Dark_Si_Corrected</i>,
+<i>11K_Dark_Si_Filter_Corrected</i>, and <i>11K_BoseCorrected</i> (the Bose step comes after
+the others).</li>
+</ul>
+
+<h2>&#9312; Dark subtraction</h2>
+<dl class="ctl">
+<dt>reference &middot; Pick</dt><dd>The dark spectrum (laser off, same exposure).</dd>
+<dt>subtract</dt><dd><i>raw dark</i>: point by point, as measured. <i>polynomial fit</i>: a smooth
+polynomial of the chosen <b>order</b> fitted to the dark, which does not add its noise.
+<span class="ui">Show fit&hellip;</span> shows the dark and the fit.</dd>
+<dt>clip negatives</dt><dd>Display only: hides values pushed below zero.</dd>
+</dl>
+
+<h2>&#9313; Wavenumber calibration</h2>
+<dl class="ctl">
+<dt>standard &middot; Pick</dt><dd>The spectrum of the standard, usually silicon.</dd>
+<dt>line / shape</dt><dd>Where its line really is (520.7 cm<sup>&minus;1</sup> for Si) and the shape
+used to find its centre: Lorentzian, Voigt, Gaussian, pseudo-Voigt, centroid or maximum.</dd>
+<dt>Fit Si&hellip;</dt><dd>Opens the standard in a fitting window: type the range, or press
+<span class="ui">Pick</span> (the whole standard is shown) and drag across it; the plot then
+closes in on the new range, with only what lies outside it shaded. Fix or bound parameters, fit.
+The difference from the true position becomes the <b>offset</b> added to every Raman shift. The
+offset can also be typed.</dd>
+</dl>
+
+<h2>&#9314; Filter correction (instrument response)</h2>
+<dl class="ctl">
+<dt>white light &middot; its dark</dt><dd>A white-light (lamp) spectrum and, optionally, its dark.</dd>
+<dt>dark as &middot; order</dt><dd>The white light's dark as measured or as a polynomial fit.</dd>
+<dt>response</dt><dd>How <i>white &minus; dark</i> becomes the response curve: <i>smooth
+(loess)</i> with the given <b>span</b>, <i>polynomial fit</i>, or <i>as measured</i>.</dd>
+<dt>x range</dt><dd>The range the response is built over (0 to 0: the data's range).</dd>
+<dt>edge &middot; flat above &middot; floor</dt><dd>Above this Raman shift the response is
+taken as flat (1); <b>floor</b> stops division by a near-zero response at the filter edge.</dd>
+<dt>Show fit&hellip;</dt><dd>White light, its dark, the response, and the corrected result,
+each panel scaled to what it shows. <b>View: Response fit only</b> shows just the normalised
+white light and the curve fitted to it, what is left over, and a table of every polynomial order
+from 1 to 12 with its RMS and AIC (the best AIC is marked): click a row to use that order. The fit
+settings can be changed there too.</dd>
+</dl>
+<p>Every spectrum is divided by the response, removing the filter and grating transmission.</p>
+
+<h2>&#9315; Baseline (fluorescence)</h2>
+<p>Subtracts a smooth baseline found by asymmetric least squares: a curve that follows the slow
+background but stays under the peaks. Use it for fluorescence, a glass or substrate signal, or a
+sloping background that would otherwise need a polynomial in every fit. The curve subtracted is
+drawn dashed on <b>Before</b>, so you can see what is taken away; the step before it is kept.</p>
+<dl class="ctl">
+<dt>method</dt><dd><i>arPLS (automatic)</i> sets its own weights from the noise below the curve
+and usually needs only &lambda;. <i>ALS (choose p)</i> gives points above the curve weight
+<b>p</b> and those below 1&minus;p; smaller p hugs the bottom more tightly (0.001 to 0.05).</dd>
+<dt>&lambda;</dt><dd>Stiffness. Larger is smoother: 10<sup>4</sup> follows broad humps,
+10<sup>7</sup> is almost a straight slope. If the curve rises into a peak, increase it.
+arPLS sits about one noise level high, so a sharp line can lose a few per cent of its area;
+when absolute intensities matter, use ALS with a small p.</dd>
+<dt>range</dt><dd>Fit and subtract only between these shifts; outside them the data are left as
+they were (0 to 0: the whole spectrum).</dd>
+</dl>
+<div class="note"><b>When not to.</b> A baseline routine cannot tell fluorescence from physics.
+An electronic (Drude) continuum, a marginal-Fermi-liquid background, two-magnon scattering or a
+quasi-elastic wing are signals, and their temperature dependence is often the result. Fit them as
+components in stage 3 instead of subtracting them here.</div>
+
+<h2>&#9316; Normalise</h2>
+<p>Divide each spectrum by: its <i>max</i>; a value over a <i>range</i> (its max, mean or area
+there); or a <i>user defined</i> number. Use it to compare intensities between spectra taken
+with different exposure or power.</p>
+
+<h2>&#9317; Bose correction</h2>
+<p>Divides by the thermal population factor, using each spectrum's temperature:</p>
+<div class="formula">&chi;''(&omega;) = I(&omega;) / [n(&omega;,T) + 1],&nbsp;&nbsp;
+n = 1/(e<sup>&#8463;&omega;/k<sub>B</sub>T</sup> &minus; 1)</div>
+<p>The result is the Raman susceptibility, whose intensity can be compared between temperatures:
+comparing raw intensities compares the population as much as the physics. Needs a Temperature
+for every spectrum.</p>
+
+<div class="saves"><b>Leaves behind:</b> one folder per step in <i>02 Data Corrected</i>
+(01 dark subtracted &hellip; 05 bose corrected, and <i>final</i>), the calibration fit, the
+reference files, and the settings of each step beside its spectra.</div>
+<p class="see">Each corrected folder becomes a <b>Source</b> in 3 Fit and 6 Figures. See also:
+<a data-page="cleaning">Data cleaning</a> &middot; <a data-page="fit">3 Fit</a></p>
