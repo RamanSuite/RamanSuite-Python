@@ -47,6 +47,8 @@ class HelpWindow(QDialog):
     def __init__(self, app=None, page: str = HOME):
         super().__init__(app)
         self.app = app
+        # gone once closed (a new one opens each time): its web page is not kept in memory
+        self.setAttribute(Qt.WA_DeleteOnClose)
         self.setWindowTitle("RamanSuite Help")
         self.resize(1040, 700)
         self.spec, self.pages = load_pages()
@@ -124,6 +126,10 @@ class HelpWindow(QDialog):
         lay.addWidget(body, 1)
         self.fill_index()
         self.go(page)
+
+    def closeEvent(self, ev) -> None:
+        W.release_web_view(self.view)     # a closed help window is not shown again
+        super().closeEvent(ev)
 
     def _add_nodes(self, parent, items) -> None:
         for it in items:

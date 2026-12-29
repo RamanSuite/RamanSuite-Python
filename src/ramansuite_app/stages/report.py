@@ -926,3 +926,6 @@ class ReportStage(Stage):
     def on_close(self) -> None:
         if getattr(self, "tmp", None):           # (none if the stage was never built)
             shutil.rmtree(self.tmp, ignore_errors=True)
+        W.release_web_view(getattr(self, "view", None))
+        if hasattr(self, "preview_timer"):
+            self.preview_timer.stop()

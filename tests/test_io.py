@@ -5,6 +5,7 @@ Reference: tests/data/io_reference.json (tools/make_io_reference.m).
 """
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -73,11 +74,13 @@ def norm_meta(m):
 def test_default_rules(i):
     R = io.MetaRules.default()
     want = json.loads(REF["rules"][i]["meta"]) or {}
-    got = R.apply("C:\\data\\run 5\\" + NAMES[i])
+    # the reference was made with C:\data\run 5\<name>; the same folder written this computer's way
+    f = os.path.join(os.sep + "data", "run 5", NAMES[i])
+    got = R.apply(f)
     assert norm_meta(got) == pytest.approx(norm_meta(want))
     R2 = R.add("Run", r"run[ _](\d+)", source="path").add("Sample", r"^(\w+?)_", type="string", first=True)
     want2 = json.loads(REF["rules2"][i]) or {}
-    assert norm_meta(R2.apply("C:\\data\\run 5\\" + NAMES[i])) == pytest.approx(norm_meta(want2))
+    assert norm_meta(R2.apply(f)) == pytest.approx(norm_meta(want2))
 
 
 def test_rules_files_move_between_matlab_and_python(tmp_path):
@@ -91,14 +94,17 @@ def test_rules_files_move_between_matlab_and_python(tmp_path):
 
 
 def test_scan_folder():
-    S, rep = io.scan_folder(FILES)
+    # the reference was made on Windows, where *.* also takes names with no dot (README),
+    # as MATLAB's dir does there; elsewhere that is *
+    S, rep = io.scan_folder(FILES, pattern="*.*" if os.name == "nt" else "*")
     r = REF["scan"]
     assert "|".join(rep["File"]) == r["files"]
     assert "|".join(rep["Status"]) == r["status"]
     np.testing.assert_allclose(rep["Points"], vec(r["points"]), equal_nan=True)
     # a message may name a file by its full path, which differs from computer to computer
     def here(t):
-        return t.replace(str(FILES.parent.parent.parent), "<repo>").replace("C:\\RamanSuite\\python", "<repo>")
+        t = t.replace(str(FILES.parent.parent.parent), "<repo>").replace("C:\\RamanSuite\\python", "<repo>")
+        return t.replace(os.sep, "\\")
     assert here("|".join(rep["Detail"])).casefold() == here(r["detail"]).casefold()
     assert "|".join(S.meta["Name"]) == r["names"]
     assert "|".join(S.vars) == r["vars"]

@@ -23,7 +23,7 @@ From the website or the [Releases](https://github.com/RamanSuite/RamanSuite-Pyth
 
 * **Windows**: `.msi` installer.
 * **macOS**: `.dmg` (first time: right-click > Open).
-* **Linux**: `.deb` for Debian and Ubuntu (`sudo apt install ./ramansuite-app_*.deb`).
+* **Linux**: `.deb` for Ubuntu 24.04 LTS (`sudo apt install ./ramansuite-app_*.deb`).
 * **MATLAB users**: the [MATLAB add-on](https://github.com/RamanSuite/RamanSuite-Matlab).
 
 ## From source

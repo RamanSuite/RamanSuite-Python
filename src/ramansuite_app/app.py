@@ -198,6 +198,17 @@ def self_test(out: str) -> int:
             step("report and web engine", report)
             if R is not None:
                 lines.append(f"      R2 of the test fit {R.gof['R2']:.5f}")
+
+            def close():
+                # the window and its web views deleted while Qt still runs: deleted
+                # later, as Python shuts down, Qt WebEngine crashes (seen on Linux)
+                from PySide6.QtCore import QEvent
+                w.close()
+                w.deleteLater()
+                QApplication.sendPostedEvents(None, QEvent.DeferredDelete)
+                app.processEvents()
+
+            step("close", close)
     except Exception:  # noqa: BLE001
         ok = False
         lines.append("FAIL  start\n" + traceback.format_exc())

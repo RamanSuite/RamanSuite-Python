@@ -524,6 +524,19 @@ class BusyBar(QProgressBar):
         p.end()
 
 
+def release_web_view(view) -> None:
+    """A web view's page deleted before the view itself (and before the web
+    engine's profile, at exit). In the other order Qt WebEngine can crash
+    while the window is deleted: seen on Linux."""
+    if view is None or not hasattr(view, "page"):
+        return
+    try:
+        view.stop()
+        view.page().deleteLater()
+    except RuntimeError:                  # already deleted with its window
+        pass
+
+
 def _hold_queued(parent, on: bool) -> None:
     """While a busy window is put on screen, work queued for later (the
     stages built after start-up) waits: see MainWindow._build_rest."""
@@ -633,11 +646,14 @@ def keep_on_screen(w: QWidget) -> None:
 
 
 def close_owned() -> None:
+    """The windows the main window opened close, and are deleted, with it: while
+    Qt still runs, not later as Python shuts down (a crash on Linux)."""
     from shiboken6 import isValid
     for w in list(OWNED):
         if isValid(w):
             try:
                 w.close()
+                w.deleteLater()
             except RuntimeError:
                 pass
     OWNED.clear()

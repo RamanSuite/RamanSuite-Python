@@ -8,7 +8,7 @@ Newest first. Each release is a `## <version> · <day> <Month> <year>` section; 
 ### In this release
 
 * First release: all seven stages of RamanSuite in one program.
-* Installers for Windows (.msi), macOS 14 and later (.dmg) and Debian or Ubuntu Linux (.deb), and a MATLAB add-on.
+* Installers for Windows (.msi), macOS 14 and later (.dmg) and Ubuntu 24.04 LTS (.deb), and a MATLAB add-on.
 * Theme changes without a restart.
 * Update check, crash reports and an uninstaller that keeps your projects.
 * Corrected marginal Fermi liquid background, `A tanh(hbar w / 2 kB T)`.

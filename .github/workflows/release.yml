@@ -2,7 +2,7 @@
 # GitHub release:
 #   Windows  RamanSuite-<v>.msi        (tools/build_msi.ps1, the same build as locally)
 #   macOS    RamanSuite-<v>.dmg        (macOS 14 or later; ad-hoc signed: right-click > Open)
-#   Linux    ramansuite-app_<v>_amd64.deb  (Debian and Ubuntu; built on Ubuntu 24.04)
+#   Linux    ramansuite-app_<v>_amd64.deb  (Ubuntu 24.04 LTS, built there)
 # Run by hand (Actions > Release) to try the builds without releasing. The tests are
 # not run again here: they ran on main. Each build runs the program's self-test.
 # The release goes out when the Windows installer is good; macOS and Linux join it
@@ -69,9 +69,10 @@ jobs:
             pack: uv run briefcase package macOS --adhoc-sign --no-input
             files: dist/*.dmg
             selftest: build/ramansuite-app/macos/app/RamanSuite.app/Contents/MacOS/RamanSuite --self-test "$PWD/selftest.txt"
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             # a system package, built natively: AppImage cannot use binary wheels and
-            # does not work well with Qt (Briefcase's own warning)
+            # does not work well with Qt (Briefcase's own warning). Briefcase builds
+            # with the system's own Python, which must be 3.12: Ubuntu 24.04 LTS
             target: linux system
             pack: uv run briefcase package linux system --no-input
             files: dist/*.deb
@@ -99,6 +100,12 @@ jobs:
       - run: uv run briefcase create ${{ matrix.target }} --no-input
       - run: uv run briefcase build ${{ matrix.target }} --no-input
       - run: ${{ matrix.pack }}
+      # kept before the self-test: a failed self-test shows in the job, the installer still reaches the release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.os }}
+          path: ${{ matrix.files }}
+          retention-days: 14
       - name: Self-test the built program
         env:
           QT_QPA_PLATFORM: offscreen
@@ -106,11 +113,6 @@ jobs:
         run: ${{ matrix.selftest }}
       - if: always()
         run: cat selftest.txt || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: installer-${{ matrix.os }}
-          path: ${{ matrix.files }}
-          retention-days: 14
 
   release:
     if: always() && github.ref_type == 'tag' && needs.windows.result == 'success'
