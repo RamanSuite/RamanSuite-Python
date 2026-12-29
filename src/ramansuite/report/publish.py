@@ -114,7 +114,12 @@ def browser_pdf(html: Path, pdf: Path):
         except OSError:
             pass
     url = Path(html).resolve().as_uri()
-    cmd = [exe, "--headless", "--disable-gpu", "--no-pdf-header-footer",
+    # a profile of its own, or a browser already open takes the job and returns
+    # at once with nothing printed (publish.m)
+    import tempfile
+    prof = Path(tempfile.gettempdir()) / "ramansuite_pdf_profile"
+    cmd = [exe, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+           f"--user-data-dir={prof}", "--no-first-run",
            "--run-all-compositor-stages-before-draw", "--virtual-time-budget=8000",
            f"--print-to-pdf={pdf}", url]
     try:

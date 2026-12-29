@@ -10,6 +10,7 @@ Settings overrides it.
 from __future__ import annotations
 
 import json
+import sys
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -47,7 +48,8 @@ def issue_url(title: str = "", body: str = "") -> str:
 
 def latest_release(timeout: float = 10.0) -> tuple[str, str, str]:
     """The newest release (Links.latest): its tag ("v1.3.1"), its page, and
-    the download address of its installer (.msi; "" if none). Raises if
+    the download address of its installer for this system (.msi on Windows,
+    .dmg on macOS, .AppImage on Linux; "" if none). Raises if
     GitHub cannot be reached; ("", "", "") with no repository."""
     r = repository()
     if not r.startswith("https://github.com/"):
@@ -58,7 +60,7 @@ def latest_release(timeout: float = 10.0) -> tuple[str, str, str]:
     with urllib.request.urlopen(req, timeout=timeout) as f:
         R = json.loads(f.read().decode())
     asset = next((str(a.get("browser_download_url", "")) for a in R.get("assets") or []
-                  if str(a.get("name", "")).lower().endswith(".msi")), "")
+                  if str(a.get("name", "")).lower().endswith(installer_suffix())), "")
     return str(R.get("tag_name", "")), str(R.get("html_url", "")), asset
 
 
@@ -75,3 +77,8 @@ def newer(tag: str, than: str) -> bool:
             out.append(int(n) if n else 0)
         return tuple(out)
     return bool(tag) and t(tag) > t(than)
+
+
+def installer_suffix() -> str:
+    """The kind of installer this system takes from a release."""
+    return {"win32": ".msi", "darwin": ".dmg"}.get(sys.platform, ".appimage")

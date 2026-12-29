@@ -1,8 +1,12 @@
-# The Windows installer, built only for a version tag (v1.0.1, say) and
-# attached to a GitHub release; run by hand (Actions > Release) to try a build
-# without releasing. The tests are not run again here: they ran on main.
-# The build is the same script used locally (tools/build_msi.ps1); Briefcase's
-# downloads (Python support package, WiX) and the Python packages are cached.
+# The installers, built only for a version tag (v0.1.0, say) and attached to one
+# GitHub release:
+#   Windows  RamanSuite-<v>.msi        (tools/build_msi.ps1, the same build as locally)
+#   macOS    RamanSuite-<v>.dmg        (ad-hoc signed: right-click > Open the first time)
+#   Linux    RamanSuite-<v>-x86_64.AppImage
+# Run by hand (Actions > Release) to try the builds without releasing. The tests are
+# not run again here: they ran on main. Each build runs the program's self-test.
+# The release goes out when the Windows installer is good; macOS and Linux join it
+# when theirs are (a failure there does not hold the release back).
 name: Release
 
 on:
@@ -40,7 +44,7 @@ jobs:
           } else {
             ./tools/build_msi.ps1
           }
-      - name: Self-test the built program (every stage, a fit, a figure, the report)
+      - name: Self-test the built program
         shell: pwsh
         env:
           QT_QPA_PLATFORM: offscreen
@@ -51,13 +55,58 @@ jobs:
           exit $p.ExitCode
       - uses: actions/upload-artifact@v4
         with:
-          name: installer
+          name: installer-windows
           path: dist/*.msi
           retention-days: 14
 
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: macOS
+            pack: uv run briefcase package macOS --adhoc-sign --no-input
+            files: dist/*.dmg
+            selftest: build/ramansuite-app/macos/app/RamanSuite.app/Contents/MacOS/RamanSuite --self-test "$PWD/selftest.txt"
+          - os: ubuntu-latest
+            target: linux appimage
+            pack: uv run briefcase package linux appimage --no-input
+            files: dist/*.AppImage
+            selftest: >-
+              sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libxkbcommon-x11-0
+              libxcb-cursor0 libnss3 libfuse2t64 && chmod +x dist/*.AppImage &&
+              dist/*.AppImage --appimage-extract-and-run --self-test "$PWD/selftest.txt"
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Stamp the version from the tag
+        if: github.ref_type == 'tag'
+        run: uv run python tools/stamp_release.py --version "${{ github.ref_name }}" --repository "${{ github.repository }}"
+      - run: uv run briefcase create ${{ matrix.target }} --no-input
+      - run: uv run briefcase build ${{ matrix.target }} --no-input
+      - run: ${{ matrix.pack }}
+      - name: Self-test the built program
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: ${{ matrix.selftest }}
+      - if: always()
+        run: cat selftest.txt || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.os }}
+          path: ${{ matrix.files }}
+          retention-days: 14
+
   release:
-    if: github.ref_type == 'tag'
-    needs: windows
+    if: always() && github.ref_type == 'tag' && needs.windows.result == 'success'
+    needs: [windows, unix]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -65,10 +114,11 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: installer
+          pattern: installer-*
           path: out
+          merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
           name: RamanSuite ${{ github.ref_name }}
-          files: out/*.msi
+          files: out/*
           generate_release_notes: true

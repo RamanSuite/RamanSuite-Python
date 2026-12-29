@@ -19,7 +19,12 @@ Website: [ramansuite.github.io](https://ramansuite.github.io)
 
 ## Install
 
-Windows installer (`.msi`): from the website or the [Releases](https://github.com/RamanSuite/RamanSuite-Python/releases) page.
+From the website or the [Releases](https://github.com/RamanSuite/RamanSuite-Python/releases) page:
+
+* **Windows**: `.msi` installer.
+* **macOS**: `.dmg` (first time: right-click > Open).
+* **Linux**: `.AppImage` (make it executable, then run it).
+* **MATLAB users**: the [MATLAB add-on](https://github.com/RamanSuite/RamanSuite-Matlab).
 
 ## From source
 

@@ -10,7 +10,6 @@ newer one). Help > Check for updates asks at once, whatever the settings.
 
 from __future__ import annotations
 
-import os
 import threading
 import urllib.parse
 import urllib.request
@@ -103,9 +102,11 @@ def download(app, asset: str) -> None:
         QMessageBox.warning(app, "Update", f"The download failed: {e}")
         return
     d.close()
-    QMessageBox.information(app, "Downloaded", f"Saved to {f}.\n\nClose RamanSuite, then "
-                            "double-click it to install the new version.")
-    try:
-        os.startfile(str(dest))  # noqa: S606 (opens the folder, Windows only)
-    except (AttributeError, OSError):
-        pass
+    import sys
+    how = {"win32": "double-click it to install the new version",
+           "darwin": "open it and drag RamanSuite into Applications"}.get(
+        sys.platform, "make it executable (chmod +x) and run it in place of the old one")
+    QMessageBox.information(app, "Downloaded", f"Saved to {f}.\n\nClose RamanSuite, then {how}.")
+    from PySide6.QtCore import QUrl
+    from PySide6.QtGui import QDesktopServices
+    QDesktopServices.openUrl(QUrl.fromLocalFile(str(dest)))      # the folder, on any system

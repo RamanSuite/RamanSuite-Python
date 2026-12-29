@@ -46,6 +46,15 @@ def uninstall(window) -> bool:
     """Ask, then start the Windows uninstaller and close RamanSuite."""
     from ramansuite.util.perf import settings_folder
     code = product_code()
+    if sys.platform != "win32":
+        # a .dmg's app or an AppImage is removed by deleting it; the settings stay or go by hand
+        where = ("Move RamanSuite from Applications to the Bin" if sys.platform == "darwin"
+                 else "Delete the RamanSuite AppImage file")
+        QMessageBox.information(window, "Uninstall RamanSuite",
+                                f"{where} to uninstall it. Your projects are your own folders and are "
+                                f"kept. RamanSuite's settings are in\n{settings_folder()}\ndelete that "
+                                "folder too if you want them gone.")
+        return False
     if not code:
         QMessageBox.information(window, "Uninstall RamanSuite",
                                 "RamanSuite is not installed on this computer as a program (it runs "
