@@ -22,7 +22,8 @@ Website: [ramansuite.github.io](https://ramansuite.github.io)
 From the website or the [Releases](https://github.com/RamanSuite/RamanSuite-Python/releases) page:
 
 * **Windows**: `.msi` installer.
-* **macOS**: `.dmg` (first time: right-click > Open).
+* **macOS**: the `.dmg` is not yet signed by Apple and macOS will not open it; for now, make the app on your Mac
+  ([steps](https://ramansuite.github.io/download/#macos)).
 * **Linux**: `.deb` for Ubuntu 24.04 LTS (`sudo apt install ./ramansuite-app_*.deb`).
 * **MATLAB users**: the [MATLAB add-on](https://github.com/RamanSuite/RamanSuite-Matlab).
 
@@ -47,6 +48,12 @@ Installer: `powershell -ExecutionPolicy Bypass -File tools\build_msi.ps1` (writt
 | `tests` | tests and reference results |
 | `tools` | installer, help pictures, user guide |
 | `docs` | contributing, privacy, security, changes |
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+Only the Windows installer is signed, built from the tagged source by GitHub Actions. Roles, approval and privacy:
+[ramansuite.github.io/code-signing](https://ramansuite.github.io/code-signing/).
 
 ## Links
 
