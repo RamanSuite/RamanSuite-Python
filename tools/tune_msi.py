@@ -9,6 +9,9 @@ in pyproject.toml would otherwise not reach the installer. Also:
   can take a minute or more), no full file costing, fewer progress messages.
 * CompressionLevel mszip: the files unpack several times faster than with the
   default compression, for a somewhat larger installer.
+* Running the installer of the version already installed: Briefcase goes
+  straight to removing the program, so someone reinstalling ends up with
+  nothing. Here they choose, Repair (install it again) or Remove.
 """
 
 from __future__ import annotations
@@ -58,8 +61,53 @@ def tune(wxs: Path) -> list[str]:
         s = s.replace('<Media Id="1" Cabinet="product.cab" EmbedCab="yes" />',
                       '<Media Id="1" Cabinet="product.cab" EmbedCab="yes" CompressionLevel="mszip" />', 1)
         done.append("mszip compression")
+    if 'Dialog="MaintenanceTypeDlg"' not in s:
+        s = maintenance_choice(s)
+        done.append("repair or remove when run again")
     wxs.write_text(s, encoding="utf-8")
     return done
+
+
+def _publish(dialog: str, control: str, attrs: str) -> str:
+    """A <Publish> element of Briefcase's installer, by dialog, control and the rest."""
+    return (rf'[ \t]*<Publish\s+Dialog="{dialog}"\s+Control="{control}"\s+'
+            + attrs + r'\s*/>[ \t]*\r?\n')
+
+
+def maintenance_choice(s: str) -> str:
+    """Run again on an installed copy: the Repair or Remove page (WiX's
+    MaintenanceTypeDlg), not straight to removing it."""
+    steps = [
+        # Briefcase sets "remove" as soon as Next is pressed
+        (_publish("MaintenanceWelcomeDlg", "Next",
+                  r'Property="WixUI_InstallMode"\s+Value="Remove"\s+Order="98"'), ""),
+        # Next leads to the choice; the choice to the confirmation page
+        (_publish("MaintenanceWelcomeDlg", "Next",
+                  r'Event="NewDialog"\s+Value="VerifyReadyDlg"\s+Order="99"'),
+         '            <Publish Dialog="MaintenanceWelcomeDlg" Control="Next" Event="NewDialog"'
+         ' Value="MaintenanceTypeDlg" Order="99" />\n'
+         '            <Publish Dialog="MaintenanceTypeDlg" Control="RepairButton" Event="NewDialog"'
+         ' Value="VerifyReadyDlg" />\n'
+         '            <Publish Dialog="MaintenanceTypeDlg" Control="RemoveButton" Event="NewDialog"'
+         ' Value="VerifyReadyDlg" />\n'
+         '            <Publish Dialog="MaintenanceTypeDlg" Control="Back" Event="NewDialog"'
+         ' Value="MaintenanceWelcomeDlg" />\n'),
+        # Back from the confirmation page returns to the choice
+        (_publish("VerifyReadyDlg", "Back",
+                  r'Event="NewDialog"\s+Value="MaintenanceWelcomeDlg"\s+Order="2"\s+Condition="Installed"'),
+         '            <Publish Dialog="VerifyReadyDlg" Control="Back" Event="NewDialog"'
+         ' Value="MaintenanceTypeDlg" Order="2" Condition="Installed" />\n'),
+    ]
+    for pattern, new in steps:
+        s, n = re.subn(pattern, new, s, count=1)
+        if not n:
+            raise SystemExit("tune_msi: Briefcase's installer has changed; "
+                             "the maintenance pages were not found: " + pattern)
+    # the choice page is WiX's own; Repair is greyed out while ARPNOREPAIR is set
+    s = s.replace('<UIRef Id="WixUI_Common" />',
+                  '<UIRef Id="WixUI_Common" />\n            <DialogRef Id="MaintenanceTypeDlg" />', 1)
+    s = re.sub(r'[ \t]*<Property Id="ARPNOREPAIR" Value="1" />[ \t]*\r?\n', "", s, count=1)
+    return s
 
 
 def main() -> int:
