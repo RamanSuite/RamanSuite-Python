@@ -50,13 +50,14 @@ jobs:
       # self-test runs the program in it. Not signed and not attached to the
       # release: it is downloaded from this run (Artifacts) and uploaded to
       # Partner Center, which signs it. The identity comes from the repository
-      # variables (Settings > Secrets and variables > Actions > Variables).
+      # secrets (Settings > Secrets and variables > Actions > Secrets), so the
+      # public run log does not show it.
       - name: Build the Microsoft Store package (MSIX)
         shell: pwsh
         env:
-          MSIX_IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME }}
-          MSIX_PUBLISHER: ${{ vars.MSIX_PUBLISHER }}
-          MSIX_PUBLISHER_DISPLAY_NAME: ${{ vars.MSIX_PUBLISHER_DISPLAY_NAME }}
+          MSIX_IDENTITY_NAME: ${{ secrets.MSIX_IDENTITY_NAME }}
+          MSIX_PUBLISHER: ${{ secrets.MSIX_PUBLISHER }}
+          MSIX_PUBLISHER_DISPLAY_NAME: ${{ secrets.MSIX_PUBLISHER_DISPLAY_NAME }}
         run: |
           $v = "${{ github.ref_type == 'tag' && github.ref_name || '' }}"
           ./tools/build_msix.ps1 -Version $v -IdentityName $env:MSIX_IDENTITY_NAME `

@@ -21,6 +21,11 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $here = Split-Path $PSScriptRoot -Parent
+# said in the log instead of the identity itself, which is kept out of public logs
+$identityNote = "identity from Partner Center"
+if (-not ($IdentityName -and $Publisher -and $PublisherDisplayName)) {
+    $identityNote = "PLACEHOLDER identity: the Store will refuse this package"
+}
 if (-not $IdentityName) { $IdentityName = "RamanSuite.RamanSuite" }
 if (-not $Publisher) { $Publisher = "CN=RamanSuite" }
 if (-not $PublisherDisplayName) { $PublisherDisplayName = "RamanSuite" }
@@ -84,8 +89,8 @@ try {
     $out = "$($letter):\dist\RamanSuite-$Version.msix"
     & $makeappx.FullName pack /f "$stage\files.map" /p $out /o
     if ($LASTEXITCODE) { throw "makeappx failed" }
-    "{0}  {1:N0} MB  (package {2}, identity {3})" -f (Split-Path $out -Leaf), ((Get-Item $out).Length / 1MB),
-        $packageVersion, $IdentityName
+    "{0}  {1:N0} MB  (package {2}, {3})" -f (Split-Path $out -Leaf), ((Get-Item $out).Length / 1MB),
+        $packageVersion, $identityNote
 }
 finally {
     Pop-Location

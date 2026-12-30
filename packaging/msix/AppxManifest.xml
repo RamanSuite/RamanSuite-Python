@@ -2,7 +2,7 @@
 <!-- The MSIX package for the Microsoft Store (tools/build_msix.ps1 fills in the
      {{...}} values). The identity (Name, Publisher, PublisherDisplayName) must be
      exactly what Partner Center shows under Product management > Product identity;
-     the release workflow takes them from the repository variables MSIX_IDENTITY_NAME,
+     the release workflow takes them from the repository secrets MSIX_IDENTITY_NAME,
      MSIX_PUBLISHER and MSIX_PUBLISHER_DISPLAY_NAME. -->
 <Package
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
