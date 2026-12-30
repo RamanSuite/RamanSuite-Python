@@ -1,6 +1,8 @@
 # The installers, built only for a version tag (v0.1.0, say) and attached to one
 # GitHub release:
 #   Windows  RamanSuite-<v>.msi        (tools/build_msi.ps1, the same build as locally)
+#            RamanSuite-<v>.msix       (tools/build_msix.ps1; for the Microsoft Store, kept
+#                                       with the run as an artifact, not attached to the release)
 #   macOS    RamanSuite-<v>.dmg        (macOS 14 or later; ad-hoc signed: right-click > Open)
 #   Linux    ramansuite-app_<v>_amd64.deb  (Ubuntu 24.04 LTS, built there)
 # Run by hand (Actions > Release) to try the builds without releasing. The tests are
@@ -44,6 +46,26 @@ jobs:
           } else {
             ./tools/build_msi.ps1
           }
+      # The Microsoft Store package, from the same program folder, before the
+      # self-test runs the program in it. Not signed and not attached to the
+      # release: it is downloaded from this run (Artifacts) and uploaded to
+      # Partner Center, which signs it. The identity comes from the repository
+      # variables (Settings > Secrets and variables > Actions > Variables).
+      - name: Build the Microsoft Store package (MSIX)
+        shell: pwsh
+        env:
+          MSIX_IDENTITY_NAME: ${{ vars.MSIX_IDENTITY_NAME }}
+          MSIX_PUBLISHER: ${{ vars.MSIX_PUBLISHER }}
+          MSIX_PUBLISHER_DISPLAY_NAME: ${{ vars.MSIX_PUBLISHER_DISPLAY_NAME }}
+        run: |
+          $v = "${{ github.ref_type == 'tag' && github.ref_name || '' }}"
+          ./tools/build_msix.ps1 -Version $v -IdentityName $env:MSIX_IDENTITY_NAME `
+            -Publisher $env:MSIX_PUBLISHER -PublisherDisplayName $env:MSIX_PUBLISHER_DISPLAY_NAME
+      - uses: actions/upload-artifact@v4
+        with:
+          name: msix-for-microsoft-store
+          path: dist/*.msix
+          retention-days: 30
       - name: Self-test the built program
         shell: pwsh
         env:

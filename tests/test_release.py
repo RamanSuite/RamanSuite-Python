@@ -87,3 +87,12 @@ def test_self_test(tmp_path, monkeypatch):
     assert self_test(str(out)) == 0
     t = out.read_text(encoding="utf-8")
     assert t.startswith("OK") and "FAIL" not in t and "report and web engine" in t
+
+
+def test_not_a_store_package():
+    """Run from the source (or the .msi) RamanSuite is not the Store's copy, so it
+    keeps its own update check and uninstaller."""
+    from ramansuite_app import links
+    links._STORE = None
+    assert links.store_package() is False
+    assert links.STORE_UPDATES.startswith("ms-windows-store://")

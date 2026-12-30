@@ -82,3 +82,27 @@ def newer(tag: str, than: str) -> bool:
 def installer_suffix() -> str:
     """The kind of installer this system takes from a release."""
     return {"win32": ".msi", "darwin": ".dmg"}.get(sys.platform, ".deb")
+
+
+STORE_UPDATES = "ms-windows-store://downloadsandupdates"   # the Store's own updates page
+
+
+def store_package() -> bool:
+    """Is this copy the Microsoft Store's (an MSIX package)? Then the Store
+    keeps it up to date and Windows removes it: RamanSuite neither downloads
+    installers nor runs the Windows Installer. Asked of Windows, once."""
+    global _STORE
+    if _STORE is None:
+        _STORE = False
+        if sys.platform == "win32":
+            try:
+                import ctypes
+                n = ctypes.c_uint32(0)
+                # no package: APPMODEL_ERROR_NO_PACKAGE; a package: "buffer too small"
+                _STORE = ctypes.windll.kernel32.GetCurrentPackageFullName(ctypes.byref(n), None) != 15700
+            except (AttributeError, OSError):
+                _STORE = False
+    return _STORE
+
+
+_STORE: bool | None = None

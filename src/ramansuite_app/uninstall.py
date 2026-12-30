@@ -55,6 +55,14 @@ def uninstall(window) -> bool:
                                 f"kept. RamanSuite's settings are in\n{settings_folder()}\ndelete that "
                                 "folder too if you want them gone.")
         return False
+    from .links import store_package
+    if store_package():
+        # the Microsoft Store's copy: Windows removes it, with the settings it kept
+        QMessageBox.information(window, "Uninstall RamanSuite",
+                                "This copy of RamanSuite comes from the Microsoft Store. To remove it, "
+                                "right-click RamanSuite in the Start menu and choose Uninstall, or use "
+                                "Settings > Apps. Your projects are your own folders and are kept.")
+        return False
     if not code:
         QMessageBox.information(window, "Uninstall RamanSuite",
                                 "RamanSuite is not installed on this computer as a program (it runs "

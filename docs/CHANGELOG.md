@@ -3,7 +3,7 @@
 Newest first. Each release is a `## <version> · <day> <Month> <year>` section; the website's
 "What's new" page is made from this file.
 
-## 0.1.0 · 29 December 2026
+## 0.1.0 · 30 December 2026
 
 ### In this release
 

@@ -1565,6 +1565,18 @@ class QuickTour(QDialog):
 def check_updates(app) -> None:
     """The latest release of the repository, against this version (Links.latest)."""
     from . import links
+    if links.store_package():
+        # the Store's copy: the Store updates it, nothing is downloaded here
+        box = QMessageBox(QMessageBox.Information, "Check for updates",
+                          "This copy of RamanSuite comes from the Microsoft Store, which keeps it "
+                          "up to date.", parent=app)
+        store = box.addButton("Open the Store's updates", QMessageBox.AcceptRole)
+        box.addButton(QMessageBox.Close)
+        box.exec()
+        if box.clickedButton() is store:
+            import os
+            os.startfile(links.STORE_UPDATES)
+        return
     repo = links.repository()
     if not repo:
         QMessageBox.information(app, "Updates", "No repository is set for this copy of RamanSuite. "

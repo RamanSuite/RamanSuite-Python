@@ -39,6 +39,8 @@ class UpdateService(QObject):
     def _check(self) -> None:
         if not prefs.get("CheckUpdates", True) or not links.repository():
             return
+        if links.store_package():      # the Microsoft Store updates its own copy
+            return
         today = date.today().isoformat()
         if prefs.get("LastUpdateCheck", "") == today:
             return
