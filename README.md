@@ -49,12 +49,6 @@ Installer: `powershell -ExecutionPolicy Bypass -File tools\build_msi.ps1` (writt
 | `tools` | installer, help pictures, user guide |
 | `docs` | contributing, privacy, security, changes |
 
-## Code signing policy
-
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-Only the Windows installer is signed, built from the tagged source by GitHub Actions. Roles, approval and privacy:
-[ramansuite.github.io/code-signing](https://ramansuite.github.io/code-signing/).
-
 ## Links
 
 [Contributing](docs/CONTRIBUTING.md) · [Privacy](docs/PRIVACY.md) · [Security](docs/SECURITY.md) · [Changes](docs/CHANGELOG.md) · [License](LICENSE) (MIT)
