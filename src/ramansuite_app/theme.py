@@ -230,6 +230,10 @@ QPushButton#railStage {{ background: transparent; border: none; border-radius: 7
     text-align: left; padding: 0 12px; font-size: 13px; min-height: 0; }}
 QPushButton#railStage:hover {{ background: rgba(255,255,255,0.07); }}
 QPushButton#railStage:checked {{ background: {c['Accent']}; color: #ffffff; font-weight: 600; }}
+QPushButton#railStage[folded="true"] {{ text-align: center; padding: 0; }}
+QPushButton#railToggle {{ background: transparent; border: none; border-radius: 6px; color: {c['NavyText']};
+    font-size: 16px; padding: 0; min-height: 0; }}
+QPushButton#railToggle:hover {{ background: rgba(255,255,255,0.10); }}
 QFrame#rail QTreeWidget#projectTree {{ background: {tree_bg}; border: none; border-radius: 0;
     color: {tree_fg}; font-size: 11.5px; padding: 2px; }}
 QTreeWidget#projectTree::item {{ padding: 1px 0; }}

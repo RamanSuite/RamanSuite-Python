@@ -1354,7 +1354,8 @@ class MatlabAxis(pg.AxisItem):
 class PlotToolbar(QFrame):
     """MATLAB's axes toolbar: at the top right of a plot while the pointer is
     over it, export, data tips, pan, zoom in, zoom out, restore view. A mode
-    stays on (its button pressed, the bar kept up) until pressed again."""
+    stays on (its button pressed, the bar kept up) until pressed again. Zoom
+    out is not a mode: each press zooms out at once, about the middle."""
 
     BUTTONS = (("export", "export", "Export"),
                ("datatip", "datatip", "Data tips"),
@@ -1376,7 +1377,7 @@ class PlotToolbar(QFrame):
             b.setIconSize(QSize(16, 16))
             b.setFixedSize(24, 22)
             b.setToolTip(tip)
-            b.setCheckable(key in ("datatip", "pan", "zoomin", "zoomout"))
+            b.setCheckable(key in ("datatip", "pan", "zoomin"))
             b.clicked.connect(lambda *_, k=key: self.press(k))
             h.addWidget(b)
             self.buttons[key] = b
@@ -1412,6 +1413,9 @@ class PlotToolbar(QFrame):
             return
         if key == "export":
             p.export_menu(self.buttons["export"])
+            return
+        if key == "zoomout":
+            p.zoom_out()
             return
         p.set_mode("" if p.mode == key else key)
 
@@ -1665,6 +1669,14 @@ class Plot(pg.PlotWidget):
         if nice is not None:
             self._nice = nice
             self._apply_nice()
+
+    def zoom_out(self, factor: float = 2.0) -> None:
+        """Zoom out by FACTOR about the middle of the view (the toolbar's zoom
+        out: one press, one step, no click on the plot needed)."""
+        vb = self.getPlotItem().getViewBox()
+        (x0, x1), (y0, y1) = vb.viewRange()
+        vb.scaleBy((factor, factor), center=pg.Point((x0 + x1) / 2, (y0 + y1) / 2))
+        self._nice = None
 
     def set_mode(self, mode: str) -> None:
         """'' (drag pans), 'pan', 'zoomin' (a click zooms in, a drag zooms to

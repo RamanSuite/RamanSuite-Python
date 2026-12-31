@@ -1,6 +1,6 @@
 [project]
 name = "ramansuite"
-version = "0.1.0"
+version = "0.1.1"
 description = "Raman spectroscopy analysis: correction, peak fitting, physics and figures"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -50,7 +50,7 @@ qt_api = "pyside6"
 [tool.briefcase]
 project_name = "RamanSuite"
 bundle = "org.ramansuite"
-version = "0.1.0"
+version = "0.1.1"
 url = "https://github.com/RamanSuite/RamanSuite-Python"
 license = "MIT"                 # PEP 639: said outright, not guessed from the file
 license-files = ["LICENSE"]

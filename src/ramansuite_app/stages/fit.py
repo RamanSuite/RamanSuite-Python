@@ -570,6 +570,11 @@ class FitStage(Stage):
         self.param_note.setObjectName("cardNote")
         hh.addWidget(self.param_note, 1)
         self.peak_fit_buttons(hh)
+        b = W.button("Copy", self.copy_params,
+                     tip="Copy every parameter to the clipboard, as a table to paste into a spreadsheet: "
+                         "term, name, parameter, value, its standard error once fitted, bounds and fixed")
+        b.setFixedHeight(26)
+        hh.addWidget(b)
         b = W.button("Background tool...", self.show_background_model,
                      tip="Model the background on its own: the spectrum with its peaks masked, any number "
                          "of background models tried and compared, the best sent to this fit")
@@ -628,7 +633,8 @@ class FitStage(Stage):
             self.refresh_plot()
         elif what == "model":
             self.refresh_grid()
-            self.refresh_plot()
+            # a peak added (or any change to the model) while zoomed in keeps the zoom
+            self.refresh_plot(keep_view=self.is_zoomed())
         elif what == "peakNames":
             self.refresh_grid()
 
@@ -1125,7 +1131,22 @@ class FitStage(Stage):
         return m
 
     def clear_model(self) -> None:
-        """Every term gone, and the fits made with them (clearModel)."""
+        """Every term gone, and the fits made with them (clearModel). The
+        selection goes too, and the names given to the terms removed, so a new
+        peak (labelled lorentzian1 again) starts with neither; once peaks have
+        been followed (stage 4) the names are theirs, and kept. Ctrl+Z brings
+        the terms back, and once more, their names."""
+        labels = list(self.s.model.labels)
+        named = {k: v for k, v in self.s.peak_names.items() if k in labels}
+        if named and self.s.tracks is None:
+            def put(state):
+                self.s.peak_names = dict(state)
+                self.s.emit("peakNames", self.s.peak_names)
+            self.s.remember("peak names", lambda: dict(self.s.peak_names), put)
+            for k in named:
+                self.s.peak_names.pop(k, None)
+            self.s.emit("peakNames", self.s.peak_names)
+        self.selected_term, self.sel_param = "", ""
         self.s.fit_result = None
         self.s.fits = None
         self.s.single_fits.clear()
@@ -2374,6 +2395,35 @@ class FitStage(Stage):
             D["fit"] = total
             D["residual"] = y - total
         return D
+
+    def copy_params(self) -> None:
+        """Every parameter on the clipboard, tab separated with a header row:
+        Term, Name, Parameter, Value, Std error (when this spectrum has been
+        fitted with this model), Lower, Upper, Fixed (copyParams)."""
+        M = self.s.model
+        if M.n_terms == 0:
+            self.alert("Add a peak or a background first.", "Nothing to copy")
+            return
+        R = self.s.fit_result
+        se = None
+        if (R is not None and self.same_spectrum(R, self.spectrum_now())
+                and list(R.param_names) == list(M.param_names) and np.size(R.se) == len(M.param_names)):
+            se = np.asarray(R.se, float)
+        g = lambda v: mlab.num2fmt("%.10g", float(v))  # noqa: E731
+        head = ["Term", "Name", "Parameter", "Value"] + (["Std error"] if se is not None else []) + \
+               ["Lower", "Upper", "Fixed"]
+        rows, k = ["\t".join(head)], 0
+        for T in M.terms:
+            for p, nm in enumerate(T.comp.param_names):
+                r = [T.label, self.s.peak_name(T.label), nm, g(T.p0[p])]
+                if se is not None:
+                    r.append(g(se[k]))
+                r += [g(T.lower[p]), g(T.upper[p]), "yes" if bool(T.fixed[p]) else "no"]
+                rows.append("\t".join(r))
+                k += 1
+        QApplication.clipboard().setText("\n".join(rows))
+        self.s.say("Copied %d parameters of %d terms%s to the clipboard.", k, M.n_terms,
+                   " with their standard errors" if se is not None else "")
 
     def copy_fit_data(self) -> None:
         """The fit plot's numbers on the clipboard (copyFitData)."""

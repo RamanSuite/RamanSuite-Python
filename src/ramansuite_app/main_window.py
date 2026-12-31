@@ -20,7 +20,7 @@ from pathlib import Path
 
 from PySide6.QtCore import QSize, Qt, QTimer, QUrl
 from PySide6.QtGui import QAction, QColor, QDesktopServices, QFont, QIcon, QKeySequence
-from PySide6.QtWidgets import (QApplication, QFileDialog, QFrame, QHBoxLayout, QLabel,
+from PySide6.QtWidgets import (QApplication, QFileDialog, QFrame, QHBoxLayout, QHeaderView, QLabel,
                                QListWidget, QListWidgetItem, QMainWindow, QMessageBox,
                                QPushButton, QSizePolicy, QStackedWidget, QStatusBar, QTreeWidget,
                                QTreeWidgetItem, QVBoxLayout, QWidget, QInputDialog)
@@ -201,6 +201,7 @@ class MainWindow(QMainWindow):
         rail = QFrame()
         rail.setObjectName("rail")
         rail.setFixedWidth(196)
+        self.rail = rail
         v = W.vbox(rail, margins=(12, 10, 12, 14), spacing=6)
         top = QWidget()
         top.setFixedHeight(40)
@@ -217,11 +218,21 @@ class MainWindow(QMainWindow):
         name = QLabel("RamanSuite")
         name.setObjectName("railName")
         th.addWidget(name, 1)
+        # a chevron folds the sidebar to its stage icons and opens it again
+        # (Ctrl+B): an icon in the rail's own colour, not a boxed button
+        self.rail_toggle = QPushButton("")
+        self.rail_toggle.setObjectName("railToggle")
+        self.rail_toggle.setFixedSize(26, 26)
+        self.rail_toggle.setIconSize(QSize(16, 16))
+        self.rail_toggle.setCursor(Qt.PointingHandCursor)
+        self.rail_toggle.clicked.connect(lambda: self.toggle_rail())
+        th.addWidget(self.rail_toggle)
         v.addWidget(top)
         ver = QLabel("v" + self.session.version)
         ver.setObjectName("railVersion")
         ver.setFixedHeight(14)
         v.addWidget(ver)
+        self.rail_parts = [logo, name, ver]
 
         # The seven stages: flat rows, each with its icon, the one on screen filled.
         stages = QWidget()
@@ -255,6 +266,13 @@ class MainWindow(QMainWindow):
         self.project_tree.setObjectName("projectTree")
         self.project_tree.setHeaderHidden(True)
         self.project_tree.setIndentation(18)
+        # long names are not cut short: the column is as wide as its widest
+        # name, and a scroll bar under the tree reaches the rest
+        self.project_tree.setTextElideMode(Qt.ElideNone)
+        self.project_tree.header().setStretchLastSection(False)
+        self.project_tree.header().setSectionResizeMode(0, QHeaderView.ResizeToContents)
+        self.project_tree.setHorizontalScrollMode(QTreeWidget.ScrollPerPixel)
+        self.project_tree.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
         self.project_tree.itemDoubleClicked.connect(
             lambda it, _: self.reveal(it.data(0, Qt.UserRole)))
         self.project_tree.itemExpanded.connect(self._fill_files)
@@ -263,6 +281,9 @@ class MainWindow(QMainWindow):
         self.project_tree.customContextMenuRequested.connect(self._tree_menu)
         hv.addWidget(self.project_tree, 1)
         v.addWidget(holder, 1)
+        self.rail_fill = QWidget()             # takes the room the folders leave, when folded
+        self.rail_fill.setVisible(False)
+        v.addWidget(self.rail_fill, 1)
 
         links = QWidget()
         links.setFixedHeight(24)
@@ -284,7 +305,42 @@ class MainWindow(QMainWindow):
             lh.addWidget(b)
         lh.addStretch(1)
         v.addWidget(links)
+        self.rail_parts += [holder, links]
+        self.toggle_rail(bool(prefs.get("RailFolded", False)), remember=False)
         return rail
+
+    def toggle_rail(self, folded: bool | None = None, remember: bool = True) -> None:
+        """Fold the sidebar to a strip of stage icons, or open it again (Ctrl+B,
+        or its « and » button); the choice is kept for next time."""
+        if folded is None:
+            folded = self.rail.width() > 100
+        self.rail.setFixedWidth(60 if folded else 196)
+        for w in self.rail_parts:
+            w.setVisible(not folded)
+        self.rail_fill.setVisible(folded)
+        for k, b in self.rail_buttons.items():
+            label = STAGE_LABEL[STAGE_ORDER.index(k)].replace("  ", " ")
+            b.setText("" if folded else label)
+            if b.property("tip0") is None:
+                b.setProperty("tip0", b.toolTip())
+            b.setToolTip(label + "\n" + b.property("tip0") if folded else b.property("tip0"))
+            b.setProperty("folded", folded)
+            b.style().unpolish(b)
+            b.style().polish(b)
+        self.rail_toggle.setIcon(self._fold_icon(folded))
+        self.rail_toggle.setToolTip(("Show the sidebar" if folded else "Hide the sidebar") + "   (Ctrl+B)")
+        if remember:
+            prefs.set("RailFolded", bool(folded))
+
+    @staticmethod
+    def _fold_icon(folded: bool) -> QIcon:
+        """The fold chevron in the rail's text colour: pointing left to fold,
+        right (when FOLDED) to open again."""
+        from PySide6.QtGui import QTransform
+        ic = theme.tinted("chevron", theme.colors()["NavyText"], 16)
+        if folded:
+            return ic
+        return QIcon(ic.pixmap(32, 32).transformed(QTransform().rotate(180)))
 
     def _build_status_bar(self) -> QWidget:
         """Ready | what is loaded | Output: the stage's folder | Open folder |
@@ -368,6 +424,7 @@ class MainWindow(QMainWindow):
             ("hardware", "Edit", "Hardware and speed...", "", self.show_performance),
             ("habits", "", "What it has learned...", "", self.show_habits),
             ("forget", "Edit", "Forget recent projects", "", self.forget_recent),
+            ("rail", "Edit", "Hide or show the sidebar", "ctrl+b", lambda: self.toggle_rail()),
             ("cosmic", "", "Remove cosmic rays...", "", lambda: d().clean("cosmic")),
             ("stitch", "", "Stitch spectra...", "", lambda: d().clean("stitch")),
             ("deletePts", "", "Delete points...", "", lambda: d().clean("delete")),
@@ -474,7 +531,7 @@ class MainWindow(QMainWindow):
                 a.key_action = k
             self.actions[id_] = a
             if menu:
-                if id_ in ("quit", "prefs", "forget", "home", "updates", "about", "uninstall"):
+                if id_ in ("quit", "prefs", "forget", "rail", "home", "updates", "about", "uninstall"):
                     menus[menu].addSeparator()
                 menus[menu].addAction(a)
         menus["File"].addSeparator()
@@ -1131,6 +1188,7 @@ class MainWindow(QMainWindow):
                 if st.built:
                     st.on_theme()
             self.show_stage(self.stage)          # the rail's icons; this stage redrawn
+            self.rail_toggle.setIcon(self._fold_icon(self.rail.width() < 100))
         finally:
             self.setUpdatesEnabled(True)
             QGuiApplication.restoreOverrideCursor()

@@ -14,7 +14,7 @@ with these attributes (missing ones count as empty):
     physics_axes            the matplotlib Axes of the physics plot
     project                 project.Project
     custom_vars             the user's own variables (list of dicts)
-    version                 "0.1.0"
+    version                 "0.1.1"
     peak_name(label)        the name given to a peak, or the label
     conditions_table()      DataFrame Field/Value of measurement conditions
 

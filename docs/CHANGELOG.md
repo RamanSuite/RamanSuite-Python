@@ -3,6 +3,18 @@
 Newest first. Each release is a `## <version> · <day> <Month> <year>` section; the website's
 "What's new" page is made from this file.
 
+## 0.1.1 · 31 December 2026
+
+### In this release
+
+* Stable release, recommended for everyone: install it over 0.1.0, your projects and settings are kept.
+* The sidebar folds to icons: the arrow at its top, Ctrl+B, or Edit > Hide or show the sidebar. The choice is remembered.
+* Copy, in the Parameters header, puts every parameter on the clipboard as a table to paste into a spreadsheet: term, name, value, standard error once fitted, bounds and fixed.
+* Clear model also clears the names given to the peaks it removes, so a new peak does not inherit one. Ctrl+Z brings them back.
+* Adding a peak while zoomed in keeps the zoom.
+* The project outputs list scrolls sideways, so long file names are not cut off.
+* Zoom out, on a plot's toolbar, zooms out at each press.
+
 ## 0.1.0 · 30 December 2026
 
 ### In this release

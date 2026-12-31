@@ -99,7 +99,7 @@ def test_menus_are_matlabs(win):
                         "Back up now", "Show project structure", "Close window   (Ctrl+W)",
                         "Recent projects"]
     assert items(1) == ["Undo   (Ctrl+Z)", "Redo   (Ctrl+Y)", "Settings...", "Hardware and speed...",
-                        "Forget recent projects"]
+                        "Forget recent projects", "Hide or show the sidebar   (Ctrl+B)"]
     assert items(2) == ["Help contents   (F1)", "Quick tour", "User guide (PDF)", "Keyboard shortcuts",
                         "RamanSuite home page", "Report a problem...", "Check for updates...",
                         "About RamanSuite", "Uninstall RamanSuite..."]   # the one item MATLAB has not

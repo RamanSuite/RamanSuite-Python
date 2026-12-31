@@ -31,7 +31,7 @@ from ramansuite.spectrum_set import SpectrumSet
 from ramansuite.util import mlab
 from ramansuite.util import variables as V
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 
 CATALOGUE = [("raw.data", "1  Raw, as loaded"), ("raw.norm", "1  Raw, normalised"),
              ("corrected.dark", "2  Dark subtracted"), ("corrected.si", "2  Si calibrated"),

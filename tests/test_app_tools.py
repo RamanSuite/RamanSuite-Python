@@ -720,6 +720,15 @@ def test_plot_toolbar(win, folder, qtbot):
     vb.prepareForPaint()
     assert [tuple(round(v, 6) for v in r) for r in vb.viewRange()] == \
         [tuple(round(v, 6) for v in r) for r in home]
+    # zoom out is one step per press, about the middle, and no mode
+    p.toolbar.press("zoomout")
+    wide = vb.viewRange()
+    assert p.mode == "" and not p.toolbar.buttons["zoomout"].isCheckable()
+    assert abs((wide[0][1] - wide[0][0]) - 2 * (home[0][1] - home[0][0])) < 1e-6 * (home[0][1] - home[0][0])
+    assert abs((wide[0][0] + wide[0][1]) - (home[0][0] + home[0][1])) < 1e-6 * (home[0][1] - home[0][0])
+    p.toolbar.press("zoomout")
+    assert vb.viewRange()[0][1] - vb.viewRange()[0][0] > 3.9 * (home[0][1] - home[0][0])
+    p.toolbar.press("home")
     p.toolbar.press("zoomin")
     assert p.mode == "zoomin" and vb.state["mouseMode"] == pg.ViewBox.RectMode
     assert p.toolbar.buttons["zoomin"].isChecked()
